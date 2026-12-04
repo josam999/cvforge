@@ -1,22 +1,74 @@
+<p align="center"><img src="assets/banner.svg" alt="CVForge"></p>
+
 # CVForge
 
-Free, open-source, ATS-friendly CV builder. Fill in your details, pick a template, download Word or PDF.
+Free ATS-friendly CV builder. Fill in a form, pick a template, download your CV as **Word** or **PDF**.
+Works in English and Arabic, on a phone or a weak computer. Nothing is installed and nothing is uploaded.
 
-- 12 professional templates, all single column, plain text, standard fonts, no tables or images (what applicant tracking systems read best)
-- Live preview, switch template instantly, pick an accent color and text size
-- Download Word (.docx) or PDF with real selectable text
-- Arabic and any Unicode text, right-to-left CVs, Arabic or English interface
-- Runs fully in your browser: nothing is uploaded, works offline, no install, light enough for a weak phone or computer
-- Your data is saved in the browser. Save and load it as a file too.
+**Use it now: https://josam999.github.io/cvforge/**
 
-## Use it
+## What you get
 
-Open `index.html` in any modern browser (double-click it), or run:
+- 24 templates. All are single column, plain text, standard fonts, no tables, no images. This is what applicant tracking systems (ATS) read best.
+- Live preview. Click a template and the CV changes instantly.
+- Download Word (.docx) or PDF. Both have real selectable text.
+- Arabic and English: the interface and the CV can each be switched. Right-to-left CVs work.
+- Pick an accent color and text size.
+- Your data stays in your browser. You can also save it to a file and load it later.
+- Sample data is fully fictional, so you can see how it works before typing anything.
 
-    python cvforge.py              # http://127.0.0.1:8000
-    python cvforge.py --host 0.0.0.0   # from a phone on the same Wi-Fi
+## How to use it
 
-Download PDF opens the print window: choose "Save as PDF" as the destination.
+### 1. Online (easiest, works on a phone)
+1. Open https://josam999.github.io/cvforge/
+2. Fill in the sections on the left: personal details, summary, skills, experience, education, and so on. On a phone, use the **Edit** and **Preview** tabs at the top.
+3. Pick a template and a color in the **Templates** box.
+4. Press **Download Word** or **Download PDF**.
+
+### 2. Offline on your computer (no internet, no install)
+1. Click the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
+2. Double-click `index.html`. It opens in your browser and works without internet.
+
+### 3. With the Python launcher (optional)
+You need Python 3.8 or newer. No packages are needed.
+
+    python cvforge.py                  # opens http://127.0.0.1:8000
+    python cvforge.py --host 0.0.0.0   # lets a phone on the same Wi-Fi open it
+
+Then open the address it prints (on the phone use your computer's local IP and port 8000).
+
+### 4. On a phone
+Open the online link in Chrome or Safari. For PDF, the print window opens: choose **Save as PDF** (on iPhone: Print, then Share, then Save to Files). Word files open in the Word or Google Docs app.
+
+## Saving your CV
+
+- **Word:** press **Download Word**. You get `YourName_CV.docx`.
+- **PDF:** press **Download PDF**. A print window opens. Choose **Save as PDF** as the destination, turn off "Headers and footers" if you see them, then Save.
+- **Your data:** press **Save data** to get a small `.json` file. Press **Load data** later to continue editing. Keep the file private, it has your details.
+
+## Switching template, color and language
+
+- **Template:** click any thumbnail in **Templates**. The preview updates at once.
+- **Color:** click one of the color dots next to **Color**.
+- **CV language:** the **CV language** box switches the CV headings and direction between English and Arabic.
+- **Interface language:** the button at the top right (`عربي` / `English`) switches the whole interface.
+- **Text size:** S, M or L to fit more or less on one page.
+
+## Tips for ATS
+
+- Use the simple templates (Classic, Minimal, Plain Bold, Corporate) when you are unsure.
+- Put the job title you want near your name. Use the same words as the job post in your skills and achievements.
+- Keep dates in one format. Start achievements with a verb and add numbers.
+- Send Word or PDF as the job post asks. Both files keep real text.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app (runs in the browser) |
+| `cvforge.py` | Optional launcher, standard library only |
+| `sample-en.json`, `sample-ar.json` | Fictional sample data you can load |
+| `assets/` | Logo and banner |
 
 ## License
 MIT
