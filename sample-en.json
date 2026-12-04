@@ -1,0 +1,64 @@
+{
+ "data": {
+  "name": "Maya Rivers",
+  "title": "Marketing Specialist",
+  "email": "maya.rivers@example.com",
+  "phone": "+1 555 010 0199",
+  "location": "Springfield, USA",
+  "links": "linkedin.com/in/maya-rivers-demo\ngithub.com/maya-demo",
+  "summary": "Marketing specialist with 5 years of experience in content, email campaigns and social media. I turn ideas into campaigns that bring in customers and can be measured. Comfortable working with design and sales teams and reporting results in plain language.",
+  "skills": "Marketing: Content strategy, email campaigns, SEO basics, social media\nAnalytics: Google Analytics, Excel, A/B testing\nTools: Canva, Mailchimp, Trello\nSoft skills: Writing, teamwork, time management",
+  "experience": [
+   {
+    "title": "Marketing Specialist",
+    "company": "Brightfield Media",
+    "location": "Springfield, USA",
+    "start": "Mar 2022",
+    "end": "Present",
+    "bullets": "Grew the email list from 8,000 to 21,000 subscribers in 18 months\nLaunched 3 campaigns that raised online sales by 22%\nWrote 120+ blog posts, doubling monthly website visits\nReported results to management every month with simple dashboards"
+   },
+   {
+    "title": "Marketing Assistant",
+    "company": "Larkspur Studio",
+    "location": "Riverton, USA",
+    "start": "Jun 2020",
+    "end": "Feb 2022",
+    "bullets": "Managed 4 social media accounts and posted 5 times a week\nRaised average post engagement by 35% by testing new formats\nHelped organize 6 events with up to 300 guests"
+   }
+  ],
+  "education": [
+   {
+    "degree": "B.A. in Communication",
+    "school": "Westbrook University",
+    "location": "Springfield, USA",
+    "start": "2016",
+    "end": "2020",
+    "details": "Final project: brand plan for a local bakery (grade A)"
+   }
+  ],
+  "projects": [
+   {
+    "name": "Local Market Newsletter",
+    "link": "example.com/market-news",
+    "bullets": "Monthly newsletter for small shops, 2,500 readers\nDesigned the template and wrote every issue"
+   },
+   {
+    "name": "Brand Starter Kit",
+    "link": "example.com/brand-kit",
+    "bullets": "Free checklist and templates for new small businesses"
+   }
+  ],
+  "certs": "Content Marketing Certificate, Example Academy, 2023\nGoogle Analytics Certification, 2022",
+  "langs": "English (native)\nSpanish (intermediate)",
+  "extra": {
+   "title": "",
+   "lines": ""
+  }
+ },
+ "state": {
+  "t": 1,
+  "ac": null,
+  "cv": "en",
+  "fs": 0
+ }
+}
