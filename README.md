@@ -2,7 +2,7 @@
 
 # CVForge
 
-Free ATS-friendly CV builder. Fill in a form, pick a template, download your CV as **Word** or **PDF**.
+Free ATS-friendly CV builder. Fill in a form, pick a template, check your CV against a job ad, then download it as **Word** or **PDF**.
 Works in English and Arabic, on a phone or a weak computer. Nothing is installed and nothing is uploaded.
 
 **Use it now: https://josam999.github.io/cvforge/**
@@ -10,6 +10,9 @@ Works in English and Arabic, on a phone or a weak computer. Nothing is installed
 ## What you get
 
 - 24 templates. All are single column, plain text, standard fonts, no tables, no images. This is what applicant tracking systems (ATS) read best.
+- **ATS check.** A score out of 100 with the exact points to fix, and the plain text an ATS pulls out of your CV.
+- **Job keywords.** Paste a job ad and see which of its keywords are in your CV and which are missing.
+- **Stronger wording.** Every weak bullet gets a rewritten version, and one button applies the safe fixes.
 - Live preview. Click a template and the CV changes instantly.
 - Download Word (.docx) or PDF. Both have real selectable text.
 - Arabic and English: the interface and the CV can each be switched. Right-to-left CVs work.
@@ -54,9 +57,39 @@ Open the online link in Chrome or Safari. For PDF, the print window opens: choos
 - **Interface language:** the button at the top right (`عربي` / `English`) switches the whole interface.
 - **Text size:** S, M or L to fit more or less on one page.
 
+## Check your CV before you send it
+
+Open the **ATS check** box above the preview. It scores the CV out of 100 the way an applicant tracking system reads it, then lists what to fix:
+
+- **Contact details:** name, email, phone and city.
+- **Standard sections:** summary, skills, experience and education, under headings an ATS knows.
+- **Achievement bullets:** how many bullets carry a number.
+- **Job keywords:** only counted once you paste a job ad (see below).
+- **Length:** word count and pages.
+- **Dates:** every job has a start and an end date.
+- **Layout and parsing:** single column, no tables, no images, standard fonts.
+- **Wording:** weak openers ("responsible for", "helped with") and first person.
+
+Under **What the ATS sees** you get the plain text a parser pulls out of your CV, so you can see that nothing important is lost.
+
+### Match the job ad
+
+1. Open **Job description** inside the ATS check.
+2. Paste the ad, or press **Sample job ad** to try it with a made-up one.
+3. Press **Analyze**. Green chips are keywords you already have, red ones are missing. **Copy missing keywords** copies the red ones.
+
+Add only the keywords that are true for you, in your skills or inside a bullet.
+
+### Stronger wording
+
+Open **Stronger wording**. Each weak bullet shows the problem and a rewritten version, for example "Helped organize 6 events" becomes "Organized 6 events". Press **Apply** on one bullet, or **Fix all safe fixes** for all of them at once.
+
+The rewrite never invents facts. Where a bullet needs a number it says **add a number** instead of making one up.
+
 ## Tips for ATS
 
 - Use the simple templates (Classic, Minimal, Plain Bold, Corporate) when you are unsure.
+- Aim for a score of 85 or more before you send the CV, and for a keyword match of 60% or more for the job you want.
 - Put the job title you want near your name. Use the same words as the job post in your skills and achievements.
 - Keep dates in one format. Start achievements with a verb and add numbers.
 - Send Word or PDF as the job post asks. Both files keep real text.
