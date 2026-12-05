@@ -1,107 +1,136 @@
-<p align="center"><img src="assets/banner.svg" alt="CVForge"></p>
+<p align="center"><img src="assets/banner.svg" alt="CVForge" width="560"></p>
 
-# CVForge
+<h1 align="center">CVForge</h1>
 
-Free ATS-friendly CV builder. Fill in a form, pick a template, check your CV against a job ad, then download it as **Word** or **PDF**.
-Works in English and Arabic, on a phone or a weak computer. Nothing is installed and nothing is uploaded.
+<p align="center"><b>A free CV builder that checks your CV the way an applicant tracking system reads it, before you send it.</b></p>
 
-**Use it now: https://josam999.github.io/cvforge/**
+<p align="center">
+  <a href="https://josam999.github.io/cvforge/"><b>Open the app</b></a> ·
+  <a href="#how-the-ats-score-works">How the score works</a> ·
+  <a href="#limitations">Limitations</a>
+</p>
 
-## What you get
+<p align="center"><sub>عربي: صانع سيرة ذاتية مجاني يشتغل في المتصفح، بواجهة عربية وإنجليزية، مع فحص ATS ومطابقة إعلان الوظيفة وتصدير Word و PDF.</sub></p>
 
-- 24 templates. All are single column, plain text, standard fonts, no tables, no images. This is what applicant tracking systems (ATS) read best.
+![CVForge in the browser](assets/app.svg)
+
+CVForge runs in one HTML file. There is nothing to install, no account, no server, and your data never leaves the browser. Fill in the form, pick a template, check the score, then download the CV as Word or PDF.
+
+## Features
+
+- **24 templates.** Every one is a single column of plain text with standard fonts, no tables, no images and no text boxes. That is the shape parsers handle best.
+- **Live preview.** Pick a template, a color or a text size and the CV changes at once. The same HTML is used for the preview, the Word export and the print.
 - **ATS check.** A score out of 100 with the exact points to fix, and the plain text an ATS pulls out of your CV.
-- **Job keywords.** Paste a job ad and see which of its keywords are in your CV and which are missing.
-- **Stronger wording.** Every weak bullet gets a rewritten version, and one button applies the safe fixes.
-- Live preview. Click a template and the CV changes instantly.
-- Download Word (.docx) or PDF. Both have real selectable text.
-- Arabic and English: the interface and the CV can each be switched. Right-to-left CVs work.
-- Pick an accent color and text size.
-- Your data stays in your browser. You can also save it to a file and load it later.
-- Sample data is fully fictional, so you can see how it works before typing anything.
+- **Job ad match.** Paste the ad you are applying to and see which of its keywords are already in the CV, which are missing, and the coverage percentage.
+- **Stronger wording.** Every weak bullet gets a rewrite you can apply in one click, without inventing numbers.
+- **Word and PDF.** A real `.docx` built in the browser, and print to PDF from the print dialog. Both keep selectable text.
+- **Arabic and English.** The interface and the CV can each be switched. Arabic CVs render right to left.
+- **Your data stays local.** It is kept in the browser's local storage, and you can save it to a `.json` file and load it back later.
+
+## How the ATS score works
+
+The check reads the CV as plain text, the way a parser would, and scores eight things. Each has a weight, and the score is the weighted total out of 100.
+
+| Check | Weight | What it looks at |
+| --- | --- | --- |
+| Contact details | 12 | name, a valid email, a phone number and a city |
+| Standard sections | 14 | summary, skills, experience and education, all filled in |
+| Achievement bullets | 18 | how many bullets carry a number, and their average length |
+| Job keywords | 22 | how much of the job ad's vocabulary is in the CV |
+| Length | 8 | word count and page count |
+| Dates | 8 | every job has a start date and an end date |
+| Layout and parsing | 10 | single column, no tables, no images, standard fonts |
+| Wording | 8 | weak openers such as "responsible for", and first person |
+
+**Job keywords** only counts when you paste a job ad. Without one, the other seven checks are rescaled to 100.
+
+| Score | Label |
+| --- | --- |
+| 85 and up | ATS ready |
+| 70 to 84 | Good |
+| 50 to 69 | Needs work |
+| under 50 | Weak |
+
+The panel shows what to fix next to each check, and a **What the ATS sees** view with the text a parser extracts, so you can see that nothing important is lost.
+
+![The ATS check with a job ad](assets/ats-check.svg)
+
+### Match a job ad
+
+Open **Job description**, paste the ad, then press **Analyze**. Green chips are keywords already in the CV, red ones are missing. Press **Copy missing keywords** and add the ones that are true for you, in your skills or inside a bullet.
+
+Matching is exact word matching with light stemming, so "أخصائي" and "أخصائية" count as the same word, but a synonym does not. Use the words from the ad where they honestly describe what you did.
+
+### Stronger wording
+
+Open **Stronger wording** to see each weak bullet with a rewritten version:
+
+- "Helped organize 6 events" becomes "Organized 6 events".
+- "Responsible for managing social media accounts" becomes "Managed social media accounts".
+- "Worked on the mobile app launch" becomes "Contributed to the mobile app launch".
+
+Press **Apply** on one bullet, or **Fix all safe fixes**. The rewrite never invents a fact: where a bullet needs a number it is tagged **add a number** and left alone.
 
 ## How to use it
 
-### 1. Online (easiest, works on a phone)
-1. Open https://josam999.github.io/cvforge/
-2. Fill in the sections on the left: personal details, summary, skills, experience, education, and so on. On a phone, use the **Edit** and **Preview** tabs at the top.
-3. Pick a template and a color in the **Templates** box.
+### Online
+
+1. Open <https://josam999.github.io/cvforge/>
+2. Fill in the sections on the left. On a phone, use the **Edit** and **Preview** tabs.
+3. Pick a template and a color, then check the ATS score.
 4. Press **Download Word** or **Download PDF**.
 
-### 2. Offline on your computer (no internet, no install)
-1. Click the green **Code** button on GitHub, then **Download ZIP**, and unzip it.
+### Offline, no install
+
+1. Click **Code**, then **Download ZIP**, and unzip it.
 2. Double-click `index.html`. It opens in your browser and works without internet.
 
-### 3. With the Python launcher (optional)
-You need Python 3.8 or newer. No packages are needed.
+### With the Python launcher (optional)
+
+Python 3.8 or newer, no packages:
 
     python cvforge.py                  # opens http://127.0.0.1:8000
     python cvforge.py --host 0.0.0.0   # lets a phone on the same Wi-Fi open it
 
-Then open the address it prints (on the phone use your computer's local IP and port 8000).
+### On a phone
 
-### 4. On a phone
-Open the online link in Chrome or Safari. For PDF, the print window opens: choose **Save as PDF** (on iPhone: Print, then Share, then Save to Files). Word files open in the Word or Google Docs app.
+Open the link in Chrome or Safari. For PDF, the print window opens: choose **Save as PDF** (on iPhone: Print, then Share, then Save to Files). Word files open in the Word or Google Docs app.
 
-## Saving your CV
+## Arabic and English
 
-- **Word:** press **Download Word**. You get `YourName_CV.docx`.
-- **PDF:** press **Download PDF**. A print window opens. Choose **Save as PDF** as the destination, turn off "Headers and footers" if you see them, then Save.
-- **Your data:** press **Save data** to get a small `.json` file. Press **Load data** later to continue editing. Keep the file private, it has your details.
+- The button at the top right (`عربي` / `English`) switches the whole interface.
+- **CV language** switches the headings and the direction of the CV itself, so an Arabic CV reads right to left.
+- The ATS check, the keyword matching and the wording suggestions work in both languages.
 
-## Switching template, color and language
+## Word and PDF
 
-- **Template:** click any thumbnail in **Templates**. The preview updates at once.
-- **Color:** click one of the color dots next to **Color**.
-- **CV language:** the **CV language** box switches the CV headings and direction between English and Arabic.
-- **Interface language:** the button at the top right (`عربي` / `English`) switches the whole interface.
-- **Text size:** S, M or L to fit more or less on one page.
-
-## Check your CV before you send it
-
-Open the **ATS check** box above the preview. It scores the CV out of 100 the way an applicant tracking system reads it, then lists what to fix:
-
-- **Contact details:** name, email, phone and city.
-- **Standard sections:** summary, skills, experience and education, under headings an ATS knows.
-- **Achievement bullets:** how many bullets carry a number.
-- **Job keywords:** only counted once you paste a job ad (see below).
-- **Length:** word count and pages.
-- **Dates:** every job has a start and an end date.
-- **Layout and parsing:** single column, no tables, no images, standard fonts.
-- **Wording:** weak openers ("responsible for", "helped with") and first person.
-
-Under **What the ATS sees** you get the plain text a parser pulls out of your CV, so you can see that nothing important is lost.
-
-### Match the job ad
-
-1. Open **Job description** inside the ATS check.
-2. Paste the ad, or press **Sample job ad** to try it with a made-up one.
-3. Press **Analyze**. Green chips are keywords you already have, red ones are missing. **Copy missing keywords** copies the red ones.
-
-Add only the keywords that are true for you, in your skills or inside a bullet.
-
-### Stronger wording
-
-Open **Stronger wording**. Each weak bullet shows the problem and a rewritten version, for example "Helped organize 6 events" becomes "Organized 6 events". Press **Apply** on one bullet, or **Fix all safe fixes** for all of them at once.
-
-The rewrite never invents facts. Where a bullet needs a number it says **add a number** instead of making one up.
-
-## Tips for ATS
-
-- Use the simple templates (Classic, Minimal, Plain Bold, Corporate) when you are unsure.
-- Aim for a score of 85 or more before you send the CV, and for a keyword match of 60% or more for the job you want.
-- Put the job title you want near your name. Use the same words as the job post in your skills and achievements.
-- Keep dates in one format. Start achievements with a verb and add numbers.
-- Send Word or PDF as the job post asks. Both files keep real text.
+- **Word:** a real `.docx` file, `YourName_CV.docx`, written by the app itself with no libraries. It uses the same headings, dates and bullets as the preview.
+- **PDF:** your browser's print to PDF. Choose **Save as PDF** as the destination and turn off headers and footers if you see them.
+- **Your data:** **Save data** gives you a small `.json` file, and **Load data** reads it back. Keep it private, it holds your details.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole app (runs in the browser) |
-| `cvforge.py` | Optional launcher, standard library only |
-| `sample-en.json`, `sample-ar.json` | Fictional sample data you can load |
-| `assets/` | Logo and banner |
+| `index.html` | the whole app: form, preview, templates, ATS check, Word and PDF export |
+| `cvforge.py` | optional launcher, standard library only |
+| `sample-en.json`, `sample-ar.json` | fictional sample data you can load |
+| `assets/` | logo, banner and screenshots |
+| `LICENSE` | MIT |
+
+## Browser support
+
+Tested in Chrome on desktop. The app uses standard JavaScript features with no build step and no dependencies, so current Edge, Firefox and Safari should work too, but they were not tested. The layout has a phone view with **Edit** and **Preview** tabs; that view was checked at a narrow desktop width, not on a real phone.
+
+## Limitations
+
+- **The ATS score is a model, not a vendor engine.** It follows public guidance on how parsers read a CV. It is not Workday, Greenhouse, Taleo or any other system, and a high score does not guarantee a call back.
+- **Keyword matching is literal.** It handles Arabic plurals and the `ال` / `و` prefixes, but it does not know synonyms, so a keyword can show as missing when you meant the same thing in different words.
+- **The Word file was not opened in Microsoft Word.** It was generated by the app and checked in LibreOffice for layout and page count. Fonts that are not installed on the reader's machine (Calibri, Cambria, Palatino) fall back to similar fonts, which can shift the line breaks.
+- **The PDF is a browser print.** Margins and page breaks can differ slightly between browsers and printers.
+- **Not tested on a real phone.** The responsive layout was checked at a narrow width, not on an iPhone or an Android device.
+- **The samples are fictional.** The names, companies and numbers in the sample data are made up.
 
 ## License
-MIT
+
+MIT. See [LICENSE](LICENSE).
