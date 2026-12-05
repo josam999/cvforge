@@ -84,15 +84,56 @@ body.uirtl .scale{transform-origin:100% 0}
  @page{size:A4;margin:15mm}
  body{background:#fff}
 #pvcol{display:block!important}
- .top,.tabs,#edcol,.pages,.gal,.opts,.note,#galwrap{display:none!important}
+ .top,.tabs,#edcol,.pages,.gal,.opts,.note,#galwrap,#atswrap{display:none!important}
  .wrap{display:block;padding:0;margin:0;max-width:none}
  .panel.pv{border:0;padding:0;background:none;overflow:visible}
  .scale{transform:none!important;height:auto!important}
  .paper{width:auto;min-height:0;padding:0;box-shadow:none}
  .cv,.cv *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-body.only #pvcol{display:block!important}body.only{background:#fff}body.only .top,body.only .tabs,body.only #edcol,body.only .pages,body.only .opts,body.only #galwrap{display:none}
+body.only #pvcol{display:block!important}body.only{background:#fff}body.only .top,body.only .tabs,body.only #edcol,body.only .pages,body.only .opts,body.only #galwrap,body.only #atswrap{display:none}
 body.only .wrap{display:block;padding:0;max-width:none}body.only .panel.pv{border:0;padding:0}body.only .scale{transform:none!important;height:auto!important}
+/* ---------- ATS check panel ---------- */
+#atswrap{margin:0 0 10px}
+.atsbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.atsbar b{font-size:15px}
+.ring{position:relative;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--sc,#2563eb) calc(var(--p,0)*1%),#e2e8f0 0);display:inline-grid;place-items:center;flex:none}
+.ring i{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;color:#0f172a}
+.grade{font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:20px;background:#eef2ff;color:#3730a3}
+.atsbar .mini{margin-inline-start:auto}
+.fixbox{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:9px;padding:7px 10px;font-size:12.5px;margin:6px 0}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eef1f6}
+.chk:last-child{border:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.dot.ok{background:#16a34a}.dot.warn{background:#d97706}.dot.bad{background:#dc2626}
+.chk .tx{flex:1;min-width:0}.chk .tx b{display:block;font-size:13.5px}
+.chk .tx span{display:block;font-size:12.5px;color:var(--mut)}
+.chk .pt{font-size:12px;color:var(--mut);white-space:nowrap}
+.atssub{border:1px solid var(--line);border-radius:10px;margin:8px 0 0;background:#fff}
+.atssub>summary{padding:8px 11px;font-weight:700;font-size:13.5px}
+.atssub>div,.atssub>pre,.atssub>textarea{padding:0 11px 10px;margin:0}
+#atsText{max-height:240px;overflow:auto;background:#0f172a;color:#e2e8f0;border-radius:8px;padding:10px;margin:0 11px 10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;direction:ltr}
+#jd{width:100%;margin:0 0 8px}
+.atsrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.kwrow{font-size:13px;margin:2px 0 4px}
+.kwbar{height:8px;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:4px 0 8px}
+.kwbar i{display:block;height:100%;background:#16a34a;width:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.chip{font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);background:#fff}
+.chip.on{background:#dcfce7;border-color:#86efac;color:#166534}
+.chip.off{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.bl{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:6px 0;background:#fafbfd}
+.bl .where{font-size:11.5px;color:var(--mut);margin-bottom:3px}
+.bl .o{font-size:12.5px;color:#991b1b;text-decoration:line-through}
+.bl .n{font-size:13px;color:#166534;font-weight:600;margin-top:2px}
+.bl .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.bl .tags span{font-size:11.5px;background:#fef3c7;color:#92400e;border-radius:5px;padding:1px 6px}
+.bl .go{margin-top:6px}
+#atsbody{padding-top:8px}
+.btn.pri{background:var(--ui);color:#fff;border:0;border-radius:8px;padding:8px 12px}
+.btn.pri:hover{background:#5b21b6}
+#jd{padding:8px 9px;border:1px solid var(--line);border-radius:8px;margin:0 11px 8px;width:calc(100% - 22px);font:inherit;background:#fff;color:var(--tx)}
+
 </style>
 </head>
 <body data-view="edit">
@@ -115,6 +156,22 @@ body.only .wrap{display:block;padding:0;max-width:none}body.only .panel.pv{borde
    <div class="opts"><span><span data-i="color"></span>: <span id="sws"></span></span>
     <span><span data-i="cvlang"></span>: <select id="cvlang"><option value="en">English</option><option value="ar">العربية</option></select></span>
     <span><span data-i="size"></span>: <select id="fsz"><option value="-1">S</option><option value="0" selected>M</option><option value="1">L</option></select></span></div>
+  </div>
+  <div class="panel" id="atswrap">
+   <div class="atsbar"><b data-i="atsTitle"></b>
+    <span class="ring" id="ring"><i id="scoreN">0</i></span>
+    <span class="grade" id="grade"></span>
+    <button class="mini" id="atsToggle" data-i="atsShow"></button></div>
+   <div id="atsbody" hidden>
+    <div id="atsChecks"></div>
+    <details class="atssub"><summary data-i="atsSee"></summary><pre id="atsText" dir="ltr"></pre></details>
+    <details class="atssub"><summary data-i="atsJd"></summary>
+     <textarea id="jd" rows="5" dir="auto"></textarea>
+     <div class="atsrow"><button class="btn pri" id="jdGo" data-i="atsAnalyze"></button><button class="mini" id="jdSample" data-i="atsJdSample"></button><button class="mini" id="jdClear" data-i="atsClear"></button></div>
+     <div id="atsKw"></div>
+    </details>
+    <details class="atssub"><summary data-i="atsWords"></summary><div id="atsBullets"></div></details>
+   </div>
   </div>
   <div class="pages" id="pages"></div>
   <div class="panel pv" id="pvbox"><div class="scale" id="scale"><div class="paper" id="paper"></div></div></div>
@@ -333,13 +390,14 @@ function note(m){const n=$("note");n.textContent=m;n.style.display="block";clear
 function fname(){return (clean(D.name)||"CV").replace(/[^\p{L}\p{N}]+/gu,"_")}
 function dlDocx(){if(!clean(D.name))return note(L("need"));const b=makeDocx(D,TPL[S.t]),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fname()+"_CV.docx";a.click()}
 function dlPdf(){if(!clean(D.name))return note(L("need"));note(L("pdfHint"));const t=document.title;document.title=fname()+"_CV";setTimeout(()=>{window.print();document.title=t},300)}
-function saveJ(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({data:D,state:S},null,1)],{type:"application/json"}));a.download="cvforge-data.json";a.click()}
-$("f").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());D=Object.assign(EMPTY(),j.data||j);if(j.state)S=Object.assign(S,j.state);buildForm();sync();renderAll()}catch(x){note("Invalid file")}};
+function saveJ(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({data:D,state:S,jd:JD},null,1)],{type:"application/json"}));a.download="cvforge-data.json";a.click()}
+$("f").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());D=Object.assign(EMPTY(),j.data||j);if(j.state)S=Object.assign(S,j.state);if(j.jd!==undefined){JD=j.jd||"";$("jd").value=JD}buildForm();sync();renderAll()}catch(x){note("Invalid file")}};
 function loadSample(l){D=JSON.parse(JSON.stringify(SAMPLES[l]));S.cv=l;$("cvlang").value=l;buildForm();renderAll()}
 function view(v){document.body.dataset.view=v;$("tEdit").className=v==="edit"?"on":"";$("tPrev").className=v==="prev"?"on":"";fit()}
 function toggleUI(){uiLang=uiLang==="ar"?"en":"ar";localStorage.setItem("cvf_ui",uiLang);applyUI();buildForm()}
 function applyUI(){document.body.classList.toggle("uirtl",uiLang==="ar");document.documentElement.lang=uiLang;
- document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L(e.dataset.i));$("uilang").textContent=uiLang==="ar"?"English":"عربي";fit()}
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L(e.dataset.i));$("uilang").textContent=uiLang==="ar"?"English":"عربي";fit();
+ if(ATS.ready){$("jd").placeholder=L("atsJdPh");$("atsToggle").textContent=L($("atsbody").hidden?"atsShow":"atsHide");runAts()}}
 
 const SEC=[
  {k:"personal",f:[["name","name"],["title","title"],["email","email"],["phone","phone"],["location","location"],["links","links",1]]},
@@ -369,8 +427,8 @@ $("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.mv){const[k,i,dl]=b.dataset.mv.split(":"),a=D[k],j=+i+ +dl;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];buildForm();renderAll()}}});
 let tm,gm;
 function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},120);clearTimeout(gm);gm=setTimeout(renderGal,700)}
-function save(){try{localStorage.setItem("cvf_data",JSON.stringify(D));localStorage.setItem("cvf_state",JSON.stringify(S))}catch(e){}}
-function renderPaper(){$("paper").innerHTML=cvHTML(D,TPL[S.t]);fit()}
+function save(){try{localStorage.setItem("cvf_data",JSON.stringify(D));localStorage.setItem("cvf_state",JSON.stringify(S));localStorage.setItem("cvf_jd",JD)}catch(e){}}
+function renderPaper(){$("paper").innerHTML=cvHTML(D,TPL[S.t]);fit();runAts()}
 function fit(){const box=$("pvbox"),sc=$("scale"),p=$("paper");if(!p.offsetWidth)return;
  sc.style.transform="";sc.style.height="";if(document.body.classList.contains("only"))return;
  const avail=box.clientWidth-24,full=p.offsetWidth,k=Math.min(1,avail/full);
@@ -388,6 +446,309 @@ $("fsz").onchange=e=>{S.fs=+e.target.value;renderAll()};
 function renderAll(){renderPaper();renderGal();save()}
 window.addEventListener("resize",fit);
 
+/* ======================= i18n: ATS additions ======================= */
+Object.assign(UI.en,{atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",
+ckContact:"Contact details",ckContactOk:"Name, email, phone and city are all there.",ckMiss:"Missing",
+ckSections:"Standard sections",ckSectionsOk:"Summary, skills, experience and education use standard headings.",
+ckBullets:"Achievement bullets",ckHaveNum:"bullets have a number",ckAvgLen:"average words per bullet",
+ckNoBullets:"No bullets yet. Add 3 to 5 achievements to each job.",ckKeywords:"Job keywords",
+ckLength:"Length",ckWords:"words",ckDates:"Dates",ckNoJobs:"No jobs added yet.",ckStartDates:"with a start date",ckEndDates:"with an end date",
+ckParse:"Layout and parsing",ckParseOk:"Single column, no tables, no images, standard fonts: ATS reads it as plain text.",
+ckLongSkill:"One skills line is very long; split it into shorter lines.",ckWall:"The summary is too long; shorten it.",
+ckWording:"Wording",ckWeakN:"weak openers",ckFpN:"first person",
+atsSee:"What the ATS sees",atsJd:"Job description",atsJdPh:"Paste the job ad here to check your keywords...",
+atsJdHint:"Paste a job ad and press Analyze to see which keywords your CV is missing.",
+atsAnalyze:"Analyze",atsJdSample:"Sample job ad",atsClear:"Clear",kwMatch:"of the job keywords are in your CV",
+kwCopy:"Copy missing keywords",kwCopied:"Copied",kwTip:"Add only the ones that are true for you, in your skills or in a bullet.",
+atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
+atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
+tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
+Object.assign(UI.ar,{atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",
+ckContact:"بيانات التواصل",ckContactOk:"الاسم والإيميل والتليفون والمدينة كلهم موجودين.",ckMiss:"ناقص",
+ckSections:"الأقسام القياسية",ckSectionsOk:"النبذة والمهارات والخبرات والتعليم بعناوين قياسية.",
+ckBullets:"نقاط الإنجازات",ckHaveNum:"نقطة فيها رقم",ckAvgLen:"متوسط الكلمات في النقطة",
+ckNoBullets:"مفيش نقاط لسه. ضيف من 3 لـ 5 إنجازات لكل وظيفة.",ckKeywords:"كلمات الوظيفة",
+ckLength:"الطول",ckWords:"كلمة",ckDates:"التواريخ",ckNoJobs:"مفيش وظايف مضافة.",ckStartDates:"فيها تاريخ بداية",ckEndDates:"فيها تاريخ نهاية",
+ckParse:"التنسيق والقراءة",ckParseOk:"عمود واحد، مفيش جداول ولا صور، خطوط قياسية: الـ ATS بيقراها كنص عادي.",
+ckLongSkill:"فيه سطر مهارات طويل أوي؛ قسّمه لسطور أقصر.",ckWall:"النبذة طويلة أوي؛ قصّرها.",
+ckWording:"صياغة الكلام",ckWeakN:"بداية ضعيفة",ckFpN:"ضمير المتكلم",
+atsSee:"اللي الـ ATS بيشوفه",atsJd:"وصف الوظيفة",atsJdPh:"الصق إعلان الوظيفة هنا عشان تفحص الكلمات...",
+atsJdHint:"الصق إعلان وظيفة واضغط تحليل عشان تشوف الكلمات الناقصة في سيرتك.",
+atsAnalyze:"تحليل",atsJdSample:"إعلان تجريبي",atsClear:"مسح",kwMatch:"من كلمات الوظيفة موجودة في سيرتك",
+kwCopy:"انسخ الكلمات الناقصة",kwCopied:"اتنسخت",kwTip:"ضيف بس اللي صح فعلاً عليك، في المهارات أو في نقطة.",
+atsWords:"صياغة أقوى",atsWordsOk:"كل النقاط بتبدأ بفعل وشكلها محددة.",atsApply:"طبّق",
+atsFixAll:"طبّق كل التصحيحات الآمنة",atsFixed:"اتصلحت نقاط:",fixFirst:"ابدأ بـ:",
+tg_weak:"بداية ضعيفة",tg_num:"ضيف رقم",tg_fp:"ضمير متكلم",tg_long:"طويلة",tg_short:"قصيرة"});
+const SAMPLE_JD={en:"Brightfield Media - Marketing Specialist (full time, remote)\n\nWe are looking for a marketing specialist to plan and run email campaigns, content and social media for our small business clients. You will report to the marketing manager and work with the design and sales teams.\n\nWhat you will do\n- Plan and run email marketing campaigns, then report on open rates, click rates and conversions\n- Write blog posts, landing pages and social media content in clear English\n- Use Google Analytics and A/B testing to improve campaign performance\n- Keep the content calendar in Trello and publish on schedule\n- Work with the design team on brand assets in Canva\n- Report campaign results to management every month\n\nWhat we ask for\n- 3+ years of experience in digital marketing or content marketing\n- Strong writing and editing skills\n- Hands-on experience with Mailchimp or a similar email platform\n- Working knowledge of SEO and Google Analytics\n- Ability to manage several projects at once and meet deadlines\n- Teamwork and clear communication",
+ar:"شركة برايتفيلد للإعلام - أخصائية تسويق (دوام كامل، عن بعد)\n\nبندور على أخصائية تسويق عندها خبرة في المحتوى والحملات البريدية والسوشيال ميديا، تشتغل مع فريق التصميم والمبيعات وتقدم تقارير شهرية بسيطة للإدارة.\n\nالمهام\n- إدارة الحملات البريدية وكتابة محتوى للمدونة وصفحات الهبوط\n- إدارة حسابات السوشيال ميديا والنشر 5 مرات أسبوعيا\n- استخدام Google Analytics وExcel واختبارات A/B لقياس النتائج\n- تصميم مواد بسيطة على Canva وإدارة المهام على Trello\n- تجهيز لوحات وتقارير شهرية بنتائج الحملات\n- تنظيم فعاليات للعملاء\n\nالمتطلبات\n- خبرة 3 سنوات أو أكثر في التسويق أو تسويق المحتوى\n- مهارات كتابة قوية وإدارة وقت جيدة\n- معرفة بأساسيات SEO والبريد التسويقي\n- خبرة عملية في Mailchimp أو أداة مشابهة\n- عمل جماعي وتواصل واضح"};
+
+/* ======================= ATS check + stronger wording ======================= */
+var ATS={ready:false};let JD="";let jdT=0;
+const wtok=s=>(String(s==null?"":s).match(/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu)||[]);
+function astem(t){
+ if(!/^[\u0600-\u06FF]/.test(t))return t;
+ if(t.length>4&&t.charAt(0)==="\u0648")t=t.slice(1);
+ if(t.length>4&&t.slice(0,2)==="\u0627\u0644")t=t.slice(2);
+ if(t.length>4){
+  const m=/(\u0627\u062A|\u0648\u0646|\u064A\u0646|\u0647)$/.exec(t);
+  if(m&&t.length-m[1].length>3)t=t.slice(0,t.length-m[1].length);
+ }
+ return t;
+}
+const nrm=s=>wtok(String(s==null?"":s).toLowerCase()
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+ .replace(/[\u0623\u0625\u0622]/g,"\u0627")
+ .replace(/\u0649/g,"\u064A")
+ .replace(/\u0629/g,"\u0647")).join(" ");
+const ENSTOP=new Set("a an the and or but if then than that this these those to of in on at for with by from as is are was were be been being have has had do does did will would can could should may might must not no you your we our they their he she it its i me my us them who what when where which while about into over under more most other such only own same so too very just also etc per via using use used work working works role position job company team teams year years experience strong good excellent ability able skills skill knowledge plus within across including include includes new all any each how why yourself looking join apply applicant applicants candidates candidate requirements required preferred responsibilities responsible duties offer benefits full part time remote onsite hybrid salary month months day days week weeks will".split(" ").map(w=>astem(nrm(w))));
+const ARSTOP=new Set("من في على الى إلى عن ان أن إن كان كانت يكون هذا هذه ذلك تلك التي الذي الذين مع او أو ثم قد لقد ما لا لم لن هو هي هم نحن انت أنت كما بين خلال بعد قبل حتى كل بعض غير حيث اذا إذا عند لدى نحو اي أي ايضا أيضا كذلك ومن وفي وعلى عمل العمل وظيفة شركة فريق خبرة مهارات مؤهل مطلوب يفضل مسؤوليات لدينا نبحث معنا الخاصة الخاص الجديدة الجديد بندور عندها دوام كامل مهام متطلبات الراتب ساعات اسبوعيا شهريا يوميا جيدة قوية واضحة بسيطة مشابهة اكثر أكثر سنوات سنه سنة معرفة قدرة تكون يكونون نقدم نوفر مؤهلات خبرات".split(" ").map(w=>astem(nrm(w))));
+const LEX="excel,sql,python,javascript,typescript,java,react,node,php,html,css,git,linux,aws,azure,gcp,docker,kubernetes,figma,photoshop,illustrator,canva,seo,sem,ga4,google analytics,mailchimp,hubspot,salesforce,sap,oracle,quickbooks,tableau,power bi,looker,jira,agile,scrum,kanban,crm,erp,b2b,b2c,kpi,roi,ux,ui,api,rest,graphql,wordpress,shopify,autocad,solidworks,matlab,accounting,budgeting,forecasting,payroll,recruiting,onboarding,procurement,logistics,supply chain,negotiation,copywriting,content marketing,email marketing,social media,project management,product management,data analysis,customer service,lead generation,quality assurance,nursing,pharmacology,teaching,curriculum,translation,bookkeeping,auditing,compliance,risk management".split(",");
+const rawLines=s=>String(s==null?"":s).split(/\r?\n/);
+const hasNum=t=>/[0-9\u0660-\u0669]/.test(t)||/\b(doubled|tripled|halved|percent|million|thousand|hundred)\b/i.test(t);
+
+/* plain text exactly as an ATS parser would pull it out */
+function cvSets(txt){
+ const tk=wtok(txt).map(w=>astem(nrm(w)));
+ return {cs:new Set(tk),cn:" "+tk.join(" ")+" "};
+}
+function cvText(d){
+ const M=model(d);
+ return M.map(m=>{
+  if(m.k==="h")return "\n"+m.a.toUpperCase();
+  if(m.k==="row")return m.a+(m.b?"  |  "+m.b:"");
+  if(m.k==="li")return "\u2022 "+m.a;
+  return m.a;
+ }).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function allBullets(){
+ const out=[];
+ [["experience",D.experience||[],"title"],["projects",D.projects||[],"name"]].forEach(function(p){
+  const k=p[0],arr=p[1],nk=p[2];
+  arr.forEach(function(e,i){
+   rawLines(e.bullets).forEach(function(l,j){
+    const t=l.replace(/^[-*\u2022]\s*/,"").trim();
+    if(t)out.push({k:k,i:i,j:j,txt:t,where:[clean(e[nk]),clean(e.company)].filter(Boolean).join(" \u2014 ")});
+   });
+  });
+ });
+ return out;
+}
+
+/* ---- keyword extraction from a job description ---- */
+function kwList(jd){
+ const raw=wtok(jd),toks=raw.map(w=>({r:w,n:astem(nrm(w))})),rm=new Map();
+ toks.forEach(o=>{if(!rm.has(o.n))rm.set(o.n,o.r)});
+ const freq=new Map();
+ toks.forEach(o=>{if(o.n.length>2&&!ENSTOP.has(o.n)&&!ARSTOP.has(o.n)&&!/^\d+$/.test(o.n))freq.set(o.n,(freq.get(o.n)||0)+1)});
+ const bi=new Map();
+ for(let i=0;i<toks.length-1;i++){
+  const a=toks[i].n,b=toks[i+1].n;
+  if(a===b||a.length<3||b.length<3||ENSTOP.has(a)||ENSTOP.has(b)||ARSTOP.has(a)||ARSTOP.has(b))continue;
+  const k=a+" "+b;
+  if(!bi.has(k))bi.set(k,{n:0,r:(rm.get(a)||a)+" "+(rm.get(b)||b)});
+  bi.get(k).n++;
+ }
+ const out=new Map();
+ [...bi.entries()].filter(e=>e[1].n>=2).sort((a,b)=>b[1].n-a[1].n).slice(0,10).forEach(e=>out.set(e[0],{k:e[0],t:e[1].r,w:4+e[1].n}));
+ [...freq.entries()].sort((a,b)=>b[1]-a[1]).forEach(e=>{
+  if(out.size>=26)return;
+  const k=e[0];
+  if([...out.keys()].some(p=>p.indexOf(k)>=0))return;
+  out.set(k,{k:k,t:rm.get(k)||k,w:e[1]});
+ });
+ const jn=" "+nrm(jd)+" ";
+ LEX.forEach(x=>{const n=nrm(x);if(jn.indexOf(" "+n+" ")>=0&&!out.has(n))out.set(n,{k:n,t:x,w:2})});
+ return [...out.values()].sort((a,b)=>b.w-a.w).slice(0,22);
+}
+const kwHit=(kw,set,txt)=>kw.k.indexOf(" ")>0?(" "+txt+" ").indexOf(" "+kw.k+" ")>=0:set.has(kw.k);
+
+/* ---- bullet rewriting ---- */
+const PAST={managing:"Managed",leading:"Led",creating:"Created",building:"Built",developing:"Developed",coordinating:"Coordinated",organizing:"Organized",planning:"Planned",writing:"Wrote",running:"Ran",handling:"Handled",training:"Trained",supporting:"Supported",analyzing:"Analyzed",designing:"Designed",implementing:"Implemented",maintaining:"Maintained",monitoring:"Monitored",reporting:"Reported",reviewing:"Reviewed",scheduling:"Scheduled",teaching:"Taught",selling:"Sold",recruiting:"Recruited",hiring:"Hired",budgeting:"Budgeted",presenting:"Presented",negotiating:"Negotiated",improving:"Improved",increasing:"Increased",reducing:"Reduced",growing:"Grew",launching:"Launched",overseeing:"Oversaw",supervising:"Supervised",mentoring:"Mentored",testing:"Tested",deploying:"Deployed",migrating:"Migrated",automating:"Automated",optimizing:"Optimized",delivering:"Delivered",drafting:"Drafted",editing:"Edited",publishing:"Published",translating:"Translated",processing:"Processed",tracking:"Tracked",auditing:"Audited",ensuring:"Ensured",achieving:"Achieved",exceeding:"Exceeded",winning:"Won",saving:"Saved",cutting:"Cut",raising:"Raised",boosting:"Boosted",scaling:"Scaled",driving:"Drove",owning:"Owned",shipping:"Shipped",integrating:"Integrated",configuring:"Configured",installing:"Installed",resolving:"Resolved",answering:"Answered",serving:"Served",making:"Made",taking:"Took",keeping:"Kept",finding:"Found",holding:"Held",sending:"Sent",setting:"Set",working:"Worked",helping:"Supported",assisting:"Supported",stopping:"Stopped",dropping:"Dropped",getting:"Got",putting:"Put",beginning:"Began",chatting:"Chatted",shopping:"Shopped",mapping:"Mapped",logging:"Logged",tagging:"Tagged",submitting:"Submitted",committing:"Committed",admitting:"Admitted",referring:"Referred",transferring:"Transferred",preferring:"Preferred",occurring:"Occurred",controlling:"Controlled",modelling:"Modelled",labelling:"Labelled",travelling:"Travelled",cancelling:"Cancelled",debugging:"Debugged",plugging:"Plugged",closing:"Closed",opening:"Opened",preparing:"Prepared",collecting:"Collected",verifying:"Verified",validating:"Validated",documenting:"Documented",researching:"Researched",forecasting:"Forecast",measuring:"Measured",defining:"Defined",assessing:"Assessed",evaluating:"Evaluated",sourcing:"Sourced",partnering:"Partnered",organize:"Organized",manage:"Managed",lead:"Led",build:"Built",run:"Ran",write:"Wrote",grow:"Grew",win:"Won",cut:"Cut",set:"Set",make:"Made",take:"Took",drive:"Drove",teach:"Taught",sell:"Sold",buy:"Bought",meet:"Met",pay:"Paid",send:"Sent",keep:"Kept",find:"Found",hold:"Held",begin:"Began",choose:"Chose",speak:"Spoke",break:"Broke",lose:"Lost",bring:"Brought",think:"Thought",understand:"Understood"};
+const VBASE=new Set("organize manage lead create build develop design plan run write review analyze report train teach sell support help coordinate schedule test deploy deliver draft edit publish translate process track audit ensure achieve increase reduce grow launch improve optimize automate migrate maintain monitor handle oversee supervise mentor recruit hire budget present negotiate drive own ship integrate configure install fix resolve answer serve clean cook assist research measure forecast source partner close open check verify validate prepare collect assess evaluate document define".split(" "));
+const cap=w=>w?w.charAt(0).toUpperCase()+w.slice(1):w;
+function toPast(w){
+ const k=String(w||"").toLowerCase().replace(/[^a-z]/g,"");
+ if(!k)return w;
+ if(PAST[k])return PAST[k];
+ if(/ed$/.test(k)&&k.length>4)return cap(k);
+ if(/ing$/.test(k)&&k.length>4){
+  const s=k.slice(0,-3);
+  if(/[^aeiou]y$/.test(s))return cap(s.slice(0,-1)+"ied");
+  if(/(at|it|iz|iv|ur|bl|pl|dl|in|op|ap)$/.test(s))return cap(s+"ed");
+  if(/e$/.test(s))return cap(s+"d");
+  return cap(s+"ed");
+ }
+ if(/(sh|ch|ss|x|z)$/.test(k))return cap(k+"ed");
+ if(/[^aeiou]y$/.test(k))return cap(k.slice(0,-1)+"ied");
+ if(/e$/.test(k))return cap(k+"d");
+ return cap(k+"ed");
+}
+const isVerb=w=>{const k=String(w||"").toLowerCase().replace(/[^a-z]/g,"");return (!!k)&&(((/ing$/.test(k))&&k.length>4)||!!PAST[k]||VBASE.has(k))};
+function leadOrHandle(p){
+ const w=p.split(/\s+/);
+ if(w.length&&isVerb(w[0])){w[0]=toPast(w[0]);return w.join(" ")}
+ return "Handled "+p;
+}
+function fixBullet(s){
+ let t=String(s==null?"":s).trim();
+ if(!t)return t;
+ t=t.replace(/^(i|we)\s+/i,"");
+ let m;
+ if((m=/^(?:was|were)\s+(?:responsible for|in charge of|tasked with)\s+(.+)$/i.exec(t))||(m=/^(?:responsible for|in charge of|tasked with|accountable for)\s+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ else if((m=/^helped to\s+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ else if((m=/^assisted(?:\s+(?:with|in))?\s+(.+)$/i.exec(t)))t="Supported "+m[1];
+ else if((m=/^helped(?:\s+(?:with|in))?\s+(.+)$/i.exec(t)))t=isVerb(m[1].split(/\s+/)[0])?leadOrHandle(m[1]):"Supported "+m[1];
+ else if((m=/^worked with\s+(.+)$/i.exec(t)))t="Collaborated with "+m[1];
+ else if((m=/^worked on\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
+ else if((m=/^(?:participated in|took part in|involved in)\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
+ else if((m=/^(?:duties included|tasks included|responsibilities included)[:\s]+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ t=t.replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim();
+ return cap(t);
+}
+function analyzeBullet(s,isExp){
+ const t=String(s==null?"":s).trim(),issues=[],n=t.split(/\s+/).filter(Boolean).length;
+ if(n>34)issues.push("long");
+ if(n<5)issues.push("short");
+ if(/^(i|we)\b/i.test(t))issues.push("fp");
+ if(/^(responsible for|in charge of|tasked with|accountable for|worked on|worked with|helped|assisted|participated in|took part in|involved in|duties included|tasks included|part of)\b/i.test(t))issues.push("weak");
+ if(isExp&&!hasNum(t))issues.push("num");
+ const f=fixBullet(t);
+ return {issues:issues,fix:(f&&f!==t)?f:""};
+}
+function pages(){const p=$("paper");if(!p||!p.offsetHeight)return 1;return Math.max(1,Math.ceil(p.offsetHeight/(297*3.7795)-0.02))}
+
+/* ---- score ---- */
+function runAts(){
+ const cvn=cvText(D),words=(cvn.match(/[\p{L}\p{N}]+/gu)||[]).length;
+ const set=cvSets(cvn),cn=set.cn,cs=set.cs;
+ const B=allBullets(),chk=[];
+ const add=(w,p,label,detail)=>chk.push({w:w,p:Math.max(0,Math.min(w,p)),label:label,detail:detail});
+ let cp=0,cm=[];
+ if(clean(D.name))cp+=3;else cm.push(L("name"));
+ if(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(clean(D.email)))cp+=4;else cm.push(L("email"));
+ if(clean(D.phone).replace(/[^\d]/g,"").length>=7)cp+=3;else cm.push(L("phone"));
+ if(clean(D.location))cp+=2;else cm.push(L("location"));
+ add(12,cp,L("ckContact"),cm.length?L("ckMiss")+": "+cm.join(", "):L("ckContactOk"));
+ let sp=0,sm=[];
+ if(clean(D.summary))sp+=3;else sm.push(L("summary"));
+ if(lines(D.skills).length)sp+=4;else sm.push(L("skills"));
+ if((D.experience||[]).some(e=>clean(e.title)||clean(e.company)))sp+=5;else sm.push(L("experience"));
+ if((D.education||[]).some(e=>clean(e.degree)||clean(e.school)))sp+=2;else sm.push(L("education"));
+ add(14,sp,L("ckSections"),sm.length?L("ckMiss")+": "+sm.join(", "):L("ckSectionsOk"));
+ if(!B.length)add(18,0,L("ckBullets"),L("ckNoBullets"));
+ else{
+  const BE=B.filter(b=>b.k==="experience"),BU=BE.length?BE:B;
+  const wn=BU.filter(b=>hasNum(b.txt)).length;
+  const lens=BU.map(b=>b.txt.split(/\s+/).filter(Boolean).length);
+  const avg=lens.reduce((a,c)=>a+c,0)/lens.length;
+  let bp=10*wn/BU.length;
+  bp+=avg>=7&&avg<=30?4:(avg>=5&&avg<=36?2:0);
+  bp+=BU.filter(b=>b.txt.split(/\s+/).filter(Boolean).length>40).length?0:4;
+  add(18,bp,L("ckBullets"),wn+"/"+BU.length+" "+L("ckHaveNum")+" \u00b7 "+L("ckAvgLen")+" "+Math.round(avg));
+ }
+ const K=JD.trim().length>40?kwList(JD):[];
+ if(K.length){const hit=K.filter(k=>kwHit(k,cs,cn)).length;add(22,22*hit/K.length,L("ckKeywords"),Math.round(100*hit/K.length)+"% ("+hit+"/"+K.length+")")}
+ const pg=pages();let lp=words>=200&&words<=900?8:(words>=140&&words<=1100?5:2);
+ if(pg>2)lp=Math.min(lp,4);
+ add(8,lp,L("ckLength"),words+" "+L("ckWords")+" \u00b7 "+pg+" "+(pg>1?L("pages"):L("page")));
+ const ex=(D.experience||[]).filter(e=>clean(e.title)||clean(e.company));
+ if(!ex.length)add(8,0,L("ckDates"),L("ckNoJobs"));
+ else{
+  const sd=ex.filter(e=>clean(e.start)).length,ed=ex.filter(e=>clean(e.end)).length;
+  add(8,4*sd/ex.length+4*ed/ex.length,L("ckDates"),sd+"/"+ex.length+" "+L("ckStartDates")+" \u00b7 "+ed+"/"+ex.length+" "+L("ckEndDates"));
+ }
+ let pp=10,pd=[L("ckParseOk")];
+ if(lines(D.skills).some(l=>l.length>180)){pp-=4;pd.push(L("ckLongSkill"))}
+ if(clean(D.summary).length>700){pp-=3;pd.push(L("ckWall"))}
+ add(10,pp,L("ckParse"),pd.join(". "));
+ const weak=B.filter(b=>/^(responsible for|in charge of|tasked with|accountable for|worked on|worked with|helped|assisted|participated in|took part in|involved in|duties included|tasks included|part of)\b/i.test(b.txt)).length;
+ const fp=B.filter(b=>/^(i|we)\b/i.test(b.txt)).length+(/\bI\b/.test(clean(D.summary))?1:0);
+ add(8,Math.max(0,8-Math.min(8,weak*1.5+fp)),L("ckWording"),weak+" "+L("ckWeakN")+" \u00b7 "+fp+" "+L("ckFpN"));
+ const tot=chk.reduce((a,c)=>a+c.w,0),got=chk.reduce((a,c)=>a+c.p,0),sc=Math.round(100*got/tot);
+ const col=sc>=85?"#16a34a":sc>=70?"#2563eb":sc>=50?"#d97706":"#dc2626";
+ const gr=sc>=85?L("g1"):sc>=70?L("g2"):sc>=50?L("g3"):L("g4");
+ const R=$("ring");R.style.setProperty("--p",sc);R.style.setProperty("--sc",col);
+ $("scoreN").textContent=sc;
+ const G=$("grade");G.textContent=gr;G.style.background=col+"1f";G.style.color=col;
+ const worst=chk.filter(c=>c.p<c.w).sort((a,b)=>(b.w-b.p)-(a.w-a.p)).slice(0,2).map(c=>c.label);
+ let h="";
+ if(worst.length&&sc<85)h+='<div class="fixbox">'+esc(L("fixFirst"))+" <b>"+worst.map(esc).join(" \u00b7 ")+"</b></div>";
+ h+=chk.map(c=>{const r=c.p/c.w,st=r>=.85?"ok":r>=.5?"warn":"bad";
+  return '<div class="chk"><span class="dot '+st+'"></span><div class="tx"><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div><span class="pt">'+Math.round(c.p)+"/"+c.w+"</span></div>"}).join("");
+ $("atsChecks").innerHTML=h;
+ $("atsText").textContent=cvn;
+ renderKw(cs,cn);renderBullets();
+ ATS.ready=true;
+}
+
+/* ---- panels ---- */
+function renderKw(cs,cn){
+ const box=$("atsKw");
+ if(!JD.trim()){box.innerHTML='<p class="hint">'+esc(L("atsJdHint"))+"</p>";return}
+ const K=kwList(JD),hit=[],miss=[];
+ K.forEach(k=>(kwHit(k,cs,cn)?hit:miss).push(k));
+ const pct=K.length?Math.round(100*hit.length/K.length):0;
+ let h='<div class="kwrow"><b>'+pct+"%</b> "+esc(L("kwMatch"))+" ("+hit.length+"/"+K.length+")</div>";
+ h+='<div class="kwbar"><i style="width:'+pct+'%"></i></div>';
+ if(hit.length)h+='<div class="chips">'+hit.map(k=>'<span class="chip on">'+esc(k.t)+"</span>").join("")+"</div>";
+ if(miss.length)h+='<div class="chips">'+miss.map(k=>'<span class="chip off">'+esc(k.t)+"</span>").join("")+"</div>";
+ if(miss.length)h+='<div class="atsrow"><button class="mini" id="kwCopy">'+esc(L("kwCopy"))+"</button></div>";
+ h+='<p class="hint">'+esc(L("kwTip"))+"</p>";
+ box.innerHTML=h;
+}
+function renderBullets(){
+ const B=allBullets().map(b=>Object.assign({},b,{a:analyzeBullet(b.txt,b.k==="experience")}));
+ const box=$("atsBullets");
+ if(!B.length){box.innerHTML='<p class="hint">'+esc(L("ckNoBullets"))+"</p>";return}
+ const bad=B.filter(b=>b.a.issues.length);
+ let h="";
+ if(!bad.length){h='<p class="hint">'+esc(L("atsWordsOk"))+"</p>"}
+ else{
+  if(bad.some(b=>b.a.fix))h+='<button class="btn pri" id="fixAll">'+esc(L("atsFixAll"))+"</button>";
+  bad.forEach(b=>{
+   h+='<div class="bl"><div class="where">'+esc(b.where||"")+"</div>";
+   h+='<div class="o">'+esc(b.txt)+"</div>";
+   if(b.a.fix)h+='<div class="n">'+esc(b.a.fix)+"</div>";
+   h+='<div class="tags">'+b.a.issues.map(t=>"<span>"+esc(L("tg_"+t))+"</span>").join("")+"</div>";
+   if(b.a.fix)h+='<button class="mini go" data-fix="'+b.k+":"+b.i+":"+b.j+'">'+esc(L("atsApply"))+"</button>";
+   h+="</div>";
+  });
+ }
+ box.innerHTML=h;
+}
+function applyFix(path,text){
+ const p=path.split(":"),it=D[p[0]][+p[1]];
+ if(!it)return false;
+ const ls=rawLines(it.bullets);
+ if(+p[2]>=ls.length)return false;
+ ls[+p[2]]=text;it.bullets=ls.join("\n");
+ return true;
+}
+$("atsToggle").onclick=function(){const b=$("atsbody");b.hidden=!b.hidden;this.textContent=L(b.hidden?"atsShow":"atsHide")};
+$("jdGo").onclick=function(){JD=$("jd").value;runAts()};
+$("jd").addEventListener("input",function(){JD=this.value;clearTimeout(jdT);jdT=setTimeout(runAts,400)});
+$("jdClear").onclick=function(){JD="";$("jd").value="";runAts()};
+$("jdSample").onclick=function(){JD=SAMPLE_JD[uiLang==="ar"?"ar":"en"];$("jd").value=JD;runAts()};
+$("atsBullets").addEventListener("click",function(e){
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="fixAll"){
+  let n=0;
+  allBullets().forEach(function(x){const f=fixBullet(x.txt);if(f&&f!==x.txt&&applyFix(x.k+":"+x.i+":"+x.j,f))n++});
+  if(n){save();buildForm();renderAll();note(L("atsFixed")+" "+n)}
+  return;
+ }
+ if(b.dataset.fix){const t=b.closest(".bl").querySelector(".n").textContent;
+  if(applyFix(b.dataset.fix,t)){save();buildForm();renderAll()}}
+});
+$("atsKw").addEventListener("click",function(e){
+ if(e.target.id!=="kwCopy")return;
+ const K=kwList(JD),set=cvSets(cvText(D)),cn=set.cn,cs=set.cs;
+ const miss=K.filter(k=>!kwHit(k,cs,cn)).map(k=>k.t).join(", ");
+ const done=()=>note(L("kwCopied"));
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(miss).then(done,done);
+ else{const ta=document.createElement("textarea");ta.value=miss;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(x){}ta.remove();done()}
+});
+
 /* ======================= start ======================= */
 (function(){
  const q=new URLSearchParams(location.search);
@@ -396,6 +757,7 @@ window.addEventListener("resize",fit);
  if(q.get("cv"))S.cv=q.get("cv");
  if(q.get("ac"))S.ac="#"+q.get("ac");
  if(q.get("only"))document.body.classList.add("only");
+ JD=localStorage.getItem("cvf_jd")||"";$("jd").value=JD;
  applyUI();buildForm();sync();renderAll();
  if(q.get("docx")){const b=makeDocx(D,TPL[S.t]);b.arrayBuffer().then(buf=>{let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));const pre=document.createElement("pre");pre.id="out";pre.textContent=btoa(s);document.body.innerHTML="";document.body.appendChild(pre)})}
 })();
