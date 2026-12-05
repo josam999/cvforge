@@ -725,10 +725,10 @@ function applyFix(path,text){
  return true;
 }
 $("atsToggle").onclick=function(){const b=$("atsbody");b.hidden=!b.hidden;this.textContent=L(b.hidden?"atsShow":"atsHide")};
-$("jdGo").onclick=function(){JD=$("jd").value;runAts()};
-$("jd").addEventListener("input",function(){JD=this.value;clearTimeout(jdT);jdT=setTimeout(runAts,400)});
-$("jdClear").onclick=function(){JD="";$("jd").value="";runAts()};
-$("jdSample").onclick=function(){JD=SAMPLE_JD[uiLang==="ar"?"ar":"en"];$("jd").value=JD;runAts()};
+$("jdGo").onclick=function(){JD=$("jd").value;save();runAts()};
+$("jd").addEventListener("input",function(){JD=this.value;save();clearTimeout(jdT);jdT=setTimeout(runAts,400)});
+$("jdClear").onclick=function(){JD="";$("jd").value="";save();runAts()};
+$("jdSample").onclick=function(){JD=SAMPLE_JD[uiLang==="ar"?"ar":"en"];$("jd").value=JD;save();runAts()};
 $("atsBullets").addEventListener("click",function(e){
  const b=e.target.closest("button");if(!b)return;
  if(b.id==="fixAll"){
