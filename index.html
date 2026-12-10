@@ -678,6 +678,7 @@ function supported(p){
 function fixBullet(s){
  let t=String(s==null?"":s).trim();
  if(!t)return t;
+ const orig=t;
  t=t.replace(/^(i|we)\s+/i,"");
  /* a flagged weak phrase can also carry a being verb: "I was involved in the
     redesign" is the same bullet as "Involved in the redesign". Drop the verb
@@ -688,6 +689,7 @@ function fixBullet(s){
   if(b)t=b[1];
  }
  let m;
+ const stripped=t;
  /* membership first, whatever the lead-in: "Was part of the launch team" reads
     "Contributed to the launch team", never "Handled the launch team" */
  if((m=/^part of\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
@@ -703,6 +705,9 @@ function fixBullet(s){
  else if((m=/^(?:duties included|tasks included|responsibilities included)[:\s]+(.+)$/i.exec(t))){
   t=(/\s+(?:and|&)\s+|,\s*/.test(m[1])&&isVerb(m[1].split(/\s+/)[0]))?"Handled "+m[1]:leadOrHandle(m[1]);
  }
+ /* no branch fired: give back the bullet as it came in, not the stripped
+    version, so "Was helped" is never offered "Helped" */
+ if(t===stripped)return orig;
  t=t.replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim();
  return cap(t);
 }
@@ -718,10 +723,10 @@ function analyzeBullet(s,isExp){
  if(WEAK.test(t))issues.push("weak");
  if(isExp&&!hasNum(t))issues.push("num");
  const f=fixBullet(t);
- /* "Was helped" would come back as "Helped": one or two words is not a bullet,
-    and the short tag already says so. Offer nothing rather than something worse. */
- const words=f?f.split(/\s+/).filter(Boolean).length:0;
- return {issues:issues,fix:(f&&f!==t&&words>2)?f:""};
+ /* a bullet of two words or fewer has no content to rewrite ("Helped",
+    "Was helped"): the short tag already says so, and a one-word rewrite would
+    be worse than nothing. Anything with real content keeps its rewrite. */
+ return {issues:issues,fix:(f&&f!==t&&n>2)?f:""};
 }
 function pages(){const p=$("paper");if(!p||!p.offsetHeight)return 1;return Math.max(1,Math.ceil(p.offsetHeight/(297*3.7795)-0.02))}
 
