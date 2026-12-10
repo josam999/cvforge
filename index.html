@@ -679,25 +679,37 @@ function fixBullet(s){
  let t=String(s==null?"":s).trim();
  if(!t)return t;
  t=t.replace(/^(i|we)\s+/i,"");
+ /* a flagged weak phrase can also carry a being verb: "I was involved in the
+    redesign" is the same bullet as "Involved in the redesign". Drop the verb
+    only for a phrase that is already weak, so "Was the first hire and built the
+    design system" keeps its own wording. */
+ if(WEAK.test(t)){
+  const b=/^(?:was|were|am|is|are)\s+(.*)$/i.exec(t);
+  if(b)t=b[1];
+ }
  let m;
  /* membership first, whatever the lead-in: "Was part of the launch team" reads
     "Contributed to the launch team", never "Handled the launch team" */
- if((m=/^(?:(?:was|were|am|is|are)\s+)?part of\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
- else if((m=/^(?:was|were|am|is|are)\s+(?:responsible for|in charge of|tasked with|accountable for)\s+(.+)$/i.exec(t))||(m=/^(?:responsible for|in charge of|tasked with|accountable for)\s+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ if((m=/^part of\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
+ else if((m=/^(?:responsible for|in charge of|tasked with|accountable for)\s+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ else if((m=/^(?:helped|assisted|supported)\s+by\s+(.+)$/i.exec(t)))t="Collaborated with "+m[1];
  else if((m=/^helped to\s+(.+)$/i.exec(t)))t=supported(m[1]);
- else if((m=/^assisted(?:\s+(?:with|in))?\s+(.+)$/i.exec(t)))t="Supported "+m[1];
- else if((m=/^helped(?:\s+(?:with|in))?\s+(.+)$/i.exec(t)))t=supported(m[1]);
+ else if((m=/^(?:helped|assisted)(?:\s+(?:with|in))?\s+(.+)$/i.exec(t)))t=supported(m[1]);
  else if((m=/^worked with\s+(.+)$/i.exec(t)))t="Collaborated with "+m[1];
  else if((m=/^worked on\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
  else if((m=/^(?:participated in|took part in|involved in)\s+(.+)$/i.exec(t)))t="Contributed to "+m[1];
- else if((m=/^(?:duties included|tasks included|responsibilities included)[:\s]+(.+)$/i.exec(t)))t=leadOrHandle(m[1]);
+ /* a list after "duties included" is several activities, so converting only the
+    first one left a fragment ("Tested and maintenance"): handle the whole list */
+ else if((m=/^(?:duties included|tasks included|responsibilities included)[:\s]+(.+)$/i.exec(t))){
+  t=(/\s+(?:and|&)\s+|,\s*/.test(m[1])&&isVerb(m[1].split(/\s+/)[0]))?"Handled "+m[1]:leadOrHandle(m[1]);
+ }
  t=t.replace(/\s+/g," ").replace(/\s+([,.;:])/g,"$1").trim();
  return cap(t);
 }
 /* one pattern for a weak opener, so the tag, the score and the rewrite agree:
    "Responsible for X", "Was responsible for X" and "I am responsible for X"
    are the same weak opener and must all be caught, fixed and counted. */
-const WEAK=/^(?:(?:i|we)\s+)?(?:(?:was|were|am|is|are)\s+)?(?:responsible for|in charge of|tasked with|accountable for|worked on|worked with|helped|assisted|participated in|took part in|involved in|duties included|tasks included|part of)\b/i;
+const WEAK=/^(?:(?:i|we)\s+)?(?:(?:was|were|am|is|are)\s+)?(?:responsible for|in charge of|tasked with|accountable for|worked on|worked with|helped|assisted|participated in|took part in|involved in|duties included|tasks included|responsibilities included|part of)\b/i;
 function analyzeBullet(s,isExp){
  const t=String(s==null?"":s).trim(),issues=[],n=t.split(/\s+/).filter(Boolean).length;
  if(n>34)issues.push("long");

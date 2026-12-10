@@ -1,7 +1,7 @@
 /* CVForge service worker: keeps the app shell so it opens offline.
    Bump VERSION on every deploy. The page itself is network first, so a new
    deploy reaches people as soon as they are online. */
-const VERSION = 'cvf-2026-12-11-3';
+const VERSION = 'cvf-2026-12-11-4';
 const CACHE = 'cvforge-' + VERSION;
 
 const SHELL = [
