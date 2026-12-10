@@ -485,9 +485,16 @@ function fit(){const box=$("pvbox"),sc=$("scale"),p=$("paper");if(!p.offsetWidth
  sc.style.transform="scale("+k+")";sc.style.height=(p.offsetHeight*k)+"px";sc.style.width=full+"px";
  const pg=Math.max(1,Math.ceil(p.offsetHeight/(297*3.7795)-0.02));$("pages").textContent="A4 \u2248 "+pg+" "+(pg>1?L("pages"):L("page"))}
 function renderGal(){
- $("gal").innerHTML=TPL.map((t,i)=>'<div class="th'+(i===S.t?" on":"")+'" data-t="'+i+'"><div class="box"><div class="cvs">'+cvHTML(D,t)+'</div></div>'+(i+1)+". "+t.n+"</div>").join("");
+ /* the thumbnail holds a whole CV document, headings and all: 24 of them on
+    the page would bury the real one, so the copy inside the box is decoration
+    for the eye only and the thumb itself is the control */
+ $("gal").innerHTML=TPL.map((t,i)=>'<div class="th'+(i===S.t?" on":"")+'" data-t="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===S.t)+'" aria-label="'+(i+1)+". "+esc(t.n)+'"><div class="box" aria-hidden="true"><div class="cvs">'+cvHTML(D,t)+'</div></div>'+(i+1)+". "+esc(t.n)+"</div>").join("");
  $("gal").querySelectorAll(".cvs").forEach(c=>{c.style.padding="15mm";c.style.minHeight="297mm"})}
-$("gal").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;S.t=+t.dataset.t;renderAll()});
+function pickTpl(th){S.t=+th.dataset.t;renderAll();const again=$("gal").querySelector('.th[data-t="'+S.t+'"]');if(again)again.focus()}
+$("gal").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;pickTpl(t)});
+$("gal").addEventListener("keydown",e=>{
+ if(e.key!=="Enter"&&e.key!==" "&&e.key!=="Spacebar")return;
+ const t=e.target.closest(".th");if(!t)return;e.preventDefault();pickTpl(t)});
 function sync(){$("cvlang").value=S.cv;$("fsz").value=String(S.fs);renderSw()}
 function renderSw(){$("sws").innerHTML=SWATCH.map((c,i)=>'<span class="sw'+((S.ac||null)===c?" on":"")+'" data-c="'+i+'" style="background:'+(c||"conic-gradient(#1f4e9c,#0f766e,#c2410c,#7a1f3d,#1f4e9c)")+'" title="'+(c||"default")+'"></span>').join("")}
 $("sws").addEventListener("click",e=>{const s=e.target.closest(".sw");if(!s)return;S.ac=SWATCH[+s.dataset.c];renderSw();renderAll()});
