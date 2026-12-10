@@ -237,7 +237,12 @@ ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"ح
  remove:"حذف",need:"اكتب اسمك الأول.",pdfHint:"في نافذة الطباعة اختار \"Save as PDF\" كوجهة.",pages:"صفحات",page:"صفحة"}};
 const HEAD={en:{summary:"Professional Summary",skills:"Skills",experience:"Work Experience",education:"Education",projects:"Projects",certs:"Certifications",langs:"Languages"},
  ar:{summary:"نبذة مهنية",skills:"المهارات",experience:"الخبرات العملية",education:"التعليم",projects:"المشاريع",certs:"الشهادات",langs:"اللغات"}};
-let uiLang=localStorage.getItem("cvf_ui")||((navigator.language||"").startsWith("ar")?"ar":"en");
+/* storage can be blocked (Safari private mode, third-party data off). One throw
+   here used to kill the whole script and leave a blank page, so every read and
+   write goes through these two helpers. */
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let uiLang=lsGet("cvf_ui")||((navigator.language||"").startsWith("ar")?"ar":"en");
 const L=k=>UI[uiLang][k]||k;
 
 /* ======================= templates ======================= */
@@ -292,7 +297,7 @@ projects:[{name:"نشرة السوق المحلي",link:"example.com/market-news
 certs:"شهادة تسويق المحتوى، أكاديمية المثال، 2023\nشهادة Google Analytics، 2022",langs:"العربية (اللغة الأم)\nالإنجليزية (بطلاقة)",extra:{title:"",lines:""}}};
 const EMPTY=()=>({name:"",title:"",email:"",phone:"",location:"",links:"",summary:"",skills:"",experience:[],education:[],projects:[],certs:"",langs:"",extra:{title:"",lines:""}});
 let D,S={t:0,ac:null,cv:"en",fs:0};
-try{D=JSON.parse(localStorage.getItem("cvf_data"));S=Object.assign(S,JSON.parse(localStorage.getItem("cvf_state")||"{}"))}catch(e){}
+try{D=JSON.parse(lsGet("cvf_data"));S=Object.assign(S,JSON.parse(lsGet("cvf_state")||"{}"))}catch(e){}
 if(!D||typeof D!=="object")D=JSON.parse(JSON.stringify(SAMPLES[uiLang]));
 
 /* ======================= helpers ======================= */
@@ -429,7 +434,7 @@ function saveJ(){const a=document.createElement("a");a.href=URL.createObjectURL(
 $("f").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());D=Object.assign(EMPTY(),j.data||j);if(j.state)S=Object.assign(S,j.state);if(j.jd!==undefined){JD=j.jd||"";$("jd").value=JD}buildForm();sync();renderAll()}catch(x){note("Invalid file")}};
 function loadSample(l){D=JSON.parse(JSON.stringify(SAMPLES[l]));S.cv=l;$("cvlang").value=l;buildForm();renderAll()}
 function view(v){document.body.dataset.view=v;$("tEdit").className=v==="edit"?"on":"";$("tPrev").className=v==="prev"?"on":"";fit()}
-function toggleUI(){uiLang=uiLang==="ar"?"en":"ar";localStorage.setItem("cvf_ui",uiLang);applyUI();buildForm()}
+function toggleUI(){uiLang=uiLang==="ar"?"en":"ar";lsSet("cvf_ui",uiLang);applyUI();buildForm()}
 function applyUI(){document.body.classList.toggle("uirtl",uiLang==="ar");document.documentElement.lang=uiLang;
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L(e.dataset.i));$("uilang").textContent=uiLang==="ar"?"English":"عربي";fit();
  if(ATS.ready){$("jd").placeholder=L("atsJdPh");$("atsToggle").textContent=L($("atsbody").hidden?"atsShow":"atsHide");runAts()}}
@@ -462,7 +467,7 @@ $("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.mv){const[k,i,dl]=b.dataset.mv.split(":"),a=D[k],j=+i+ +dl;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];buildForm();renderAll()}}});
 let tm,gm;
 function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},120);clearTimeout(gm);gm=setTimeout(renderGal,700)}
-function save(){try{localStorage.setItem("cvf_data",JSON.stringify(D));localStorage.setItem("cvf_state",JSON.stringify(S));localStorage.setItem("cvf_jd",JD)}catch(e){}}
+function save(){lsSet("cvf_data",JSON.stringify(D));lsSet("cvf_state",JSON.stringify(S));lsSet("cvf_jd",JD)}
 function renderPaper(){$("paper").innerHTML=cvHTML(D,TPL[S.t]);fit();runAts()}
 function fit(){const box=$("pvbox"),sc=$("scale"),p=$("paper");if(!p.offsetWidth)return;
  sc.style.transform="";sc.style.height="";if(document.body.classList.contains("only"))return;
@@ -482,7 +487,7 @@ function renderAll(){renderPaper();renderGal();save()}
 window.addEventListener("resize",fit);
 
 /* ======================= i18n: ATS additions ======================= */
-Object.assign(UI.en,{atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",
+Object.assign(UI.en,{atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
 ckContact:"Contact details",ckContactOk:"Name, email, phone and city are all there.",ckMiss:"Missing",
 ckSections:"Standard sections",ckSectionsOk:"Summary, skills, experience and education use standard headings.",
 ckBullets:"Achievement bullets",ckHaveNum:"bullets have a number",ckAvgLen:"average words per bullet",
@@ -498,7 +503,7 @@ kwCopy:"Copy missing keywords",kwCopied:"Copied",kwTip:"Add only the ones that a
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
 tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
-Object.assign(UI.ar,{atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",
+Object.assign(UI.ar,{atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
 ckContact:"بيانات التواصل",ckContactOk:"الاسم والإيميل والتليفون والمدينة كلهم موجودين.",ckMiss:"ناقص",
 ckSections:"الأقسام القياسية",ckSectionsOk:"النبذة والمهارات والخبرات والتعليم بعناوين قياسية.",
 ckBullets:"نقاط الإنجازات",ckHaveNum:"نقطة فيها رقم",ckAvgLen:"متوسط الكلمات في النقطة",
@@ -655,6 +660,12 @@ function pages(){const p=$("paper");if(!p||!p.offsetHeight)return 1;return Math.
 /* ---- score ---- */
 function runAts(){
  const cvn=cvText(D),words=(cvn.match(/[\p{L}\p{N}]+/gu)||[]).length;
+ /* an empty CV used to score 26/100: the wording and layout checks paid full
+   marks for having nothing to check. With no content at all the honest score is 0. */
+ const hasContent=!!(clean(D.name)||clean(D.email)||clean(D.summary)||lines(D.skills).length||
+   (D.experience||[]).some(e=>clean(e.title)||clean(e.company))||
+   (D.education||[]).some(e=>clean(e.degree)||clean(e.school))||
+   (D.projects||[]).some(e=>clean(e.name)||clean(e.desc))||clean(D.certs)||clean(D.langs));
  const set=cvSets(cvn),cn=set.cn,cs=set.cs;
  const B=allBullets(),chk=[];
  const add=(w,p,label,detail)=>chk.push({w:w,p:Math.max(0,Math.min(w,p)),label:label,detail:detail});
@@ -699,15 +710,17 @@ function runAts(){
  const weak=B.filter(b=>/^(responsible for|in charge of|tasked with|accountable for|worked on|worked with|helped|assisted|participated in|took part in|involved in|duties included|tasks included|part of)\b/i.test(b.txt)).length;
  const fp=B.filter(b=>/^(i|we)\b/i.test(b.txt)).length+(/\bI\b/.test(clean(D.summary))?1:0);
  add(8,Math.max(0,8-Math.min(8,weak*1.5+fp)),L("ckWording"),weak+" "+L("ckWeakN")+" \u00b7 "+fp+" "+L("ckFpN"));
- const tot=chk.reduce((a,c)=>a+c.w,0),got=chk.reduce((a,c)=>a+c.p,0),sc=Math.round(100*got/tot);
- const col=sc>=85?"#16a34a":sc>=70?"#2563eb":sc>=50?"#d97706":"#dc2626";
- const gr=sc>=85?L("g1"):sc>=70?L("g2"):sc>=50?L("g3"):L("g4");
+ const tot=chk.reduce((a,c)=>a+c.w,0),got=chk.reduce((a,c)=>a+c.p,0);
+ let sc=hasContent?Math.round(100*got/tot):0;
+ const col=!hasContent?"#6b7280":sc>=85?"#16a34a":sc>=70?"#2563eb":sc>=50?"#d97706":"#dc2626";
+ const gr=!hasContent?L("g0"):sc>=85?L("g1"):sc>=70?L("g2"):sc>=50?L("g3"):L("g4");
  const R=$("ring");R.style.setProperty("--p",sc);R.style.setProperty("--sc",col);
  $("scoreN").textContent=sc;
  const G=$("grade");G.textContent=gr;G.style.background=col+"1f";G.style.color=col;
  const worst=chk.filter(c=>c.p<c.w).sort((a,b)=>(b.w-b.p)-(a.w-a.p)).slice(0,2).map(c=>c.label);
  let h="";
- if(worst.length&&sc<85)h+='<div class="fixbox">'+esc(L("fixFirst"))+" <b>"+worst.map(esc).join(" \u00b7 ")+"</b></div>";
+ if(!hasContent)h+='<div class="fixbox">'+esc(L("atsEmpty"))+'</div>';
+ else if(worst.length&&sc<85)h+='<div class="fixbox">'+esc(L("fixFirst"))+" <b>"+worst.map(esc).join(" \u00b7 ")+"</b></div>";
  h+=chk.map(c=>{const r=c.p/c.w,st=r>=.85?"ok":r>=.5?"warn":"bad";
   return '<div class="chk"><span class="dot '+st+'"></span><div class="tx"><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div><span class="pt">'+Math.round(c.p)+"/"+c.w+"</span></div>"}).join("");
  $("atsChecks").innerHTML=h;
@@ -792,7 +805,7 @@ $("atsKw").addEventListener("click",function(e){
  if(q.get("cv"))S.cv=q.get("cv");
  if(q.get("ac"))S.ac="#"+q.get("ac");
  if(q.get("only"))document.body.classList.add("only");
- JD=localStorage.getItem("cvf_jd")||"";$("jd").value=JD;
+ JD=lsGet("cvf_jd")||"";$("jd").value=JD;
  applyUI();buildForm();sync();renderAll();
  if(q.get("docx")){const b=makeDocx(D,TPL[S.t]);b.arrayBuffer().then(buf=>{let s="";const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));const pre=document.createElement("pre");pre.id="out";pre.textContent=btoa(s);document.body.innerHTML="";document.body.appendChild(pre)})}
 })();
