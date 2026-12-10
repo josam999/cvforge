@@ -739,7 +739,7 @@ function runAts(){
  if(!hasContent)h+='<div class="fixbox">'+esc(L("atsEmpty"))+'</div>';
  else if(worst.length&&sc<85)h+='<div class="fixbox">'+esc(L("fixFirst"))+" <b>"+worst.map(esc).join(" \u00b7 ")+"</b></div>";
  h+=chk.map(c=>{const r=c.p/c.w,st=r>=.85?"ok":r>=.5?"warn":"bad";
-  return '<div class="chk"><span class="dot '+st+'"></span><div class="tx"><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div><span class="pt">'+Math.round(c.p)+"/"+c.w+"</span></div>"}).join("");
+  return '<div class="chk"><span class="dot '+st+'"></span><div class="tx"><b>'+esc(c.label)+'</b><span>'+esc(c.detail)+'</span></div><span class="pt">'+(Number.isInteger(c.p)?c.p:Math.round(c.p*10)/10)+"/"+c.w+"</span></div>"}).join("");
  $("atsChecks").innerHTML=h;
  $("atsText").textContent=cvn;
  renderKw(cs,cn);renderBullets();
