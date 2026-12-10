@@ -718,7 +718,10 @@ function analyzeBullet(s,isExp){
  if(WEAK.test(t))issues.push("weak");
  if(isExp&&!hasNum(t))issues.push("num");
  const f=fixBullet(t);
- return {issues:issues,fix:(f&&f!==t)?f:""};
+ /* "Was helped" would come back as "Helped": one or two words is not a bullet,
+    and the short tag already says so. Offer nothing rather than something worse. */
+ const words=f?f.split(/\s+/).filter(Boolean).length:0;
+ return {issues:issues,fix:(f&&f!==t&&words>2)?f:""};
 }
 function pages(){const p=$("paper");if(!p||!p.offsetHeight)return 1;return Math.max(1,Math.ceil(p.offsetHeight/(297*3.7795)-0.02))}
 
