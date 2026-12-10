@@ -542,8 +542,20 @@ ar:"شركة برايتفيلد للإعلام - أخصائية تسويق (دو
 /* ======================= ATS check + stronger wording ======================= */
 var ATS={ready:false};let JD="";let jdT=0;
 const wtok=s=>(String(s==null?"":s).match(/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu)||[]);
+/* a job ad says "clean data" while the CV says "cleans data": to a parser those
+   are the same word, so English tokens have their plural ending folded before
+   they are compared. Only plurals are folded; nothing else is guessed at, and
+   the handful of words that merely end in s are left alone. */
+const ENSAME=new Set("news series species means always perhaps lens plus versus canvas atlas chaos ethos analysis basis thesis crisis axis".split(" "));
 function astem(t){
- if(!/^[\u0600-\u06FF]/.test(t))return t;
+ if(!/^[\u0600-\u06FF]/.test(t)){
+  if(t.length>3&&!ENSAME.has(t)){
+   if(/[^aeiou]ies$/.test(t))return t.slice(0,-3)+"y";
+   if(/(ches|shes|sses|xes|zes|oes)$/.test(t))return t.slice(0,-2);
+   if(/[^su]s$/.test(t))return t.slice(0,-1);
+  }
+  return t;
+ }
  if(t.length>4&&t.charAt(0)==="\u0648")t=t.slice(1);
  if(t.length>4&&t.slice(0,2)==="\u0627\u0644")t=t.slice(2);
  if(t.length>4){
@@ -614,7 +626,7 @@ function kwList(jd){
   out.set(k,{k:k,t:rm.get(k)||k,w:e[1]});
  });
  const jn=" "+nrm(jd)+" ";
- LEX.forEach(x=>{const n=nrm(x);if(jn.indexOf(" "+n+" ")>=0&&!out.has(n))out.set(n,{k:n,t:x,w:2})});
+ LEX.forEach(x=>{const n=nrm(x);const k=n.split(" ").map(astem).join(" ");if(jn.indexOf(" "+n+" ")>=0&&!out.has(k))out.set(k,{k:k,t:x,w:2})});
  return [...out.values()].sort((a,b)=>b.w-a.w).slice(0,22);
 }
 const kwHit=(kw,set,txt)=>kw.k.indexOf(" ")>0?(" "+txt+" ").indexOf(" "+kw.k+" ")>=0:set.has(kw.k);
