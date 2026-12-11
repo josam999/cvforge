@@ -516,7 +516,7 @@ ckWording:"Wording",ckWeakN:"weak openers",ckFpN:"first person",
 atsSee:"What the ATS sees",atsJd:"Job description",atsJdPh:"Paste the job ad here to check your keywords...",
 atsJdHint:"Paste a job ad and press Analyze to see which keywords your CV is missing.",
 atsAnalyze:"Analyze",atsJdSample:"Sample job ad",atsClear:"Clear",kwMatch:"of the job keywords are in your CV",
-kwCopy:"Copy missing keywords",kwCopied:"Copied",kwTip:"Add only the ones that are true for you, in your skills or in a bullet.",
+kwCopy:"Copy missing keywords",kwCopied:"Copied",kwCopyFail:"Couldn't copy. Select the keywords and copy them yourself.",kwTip:"Add only the ones that are true for you, in your skills or in a bullet.",
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
 tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
@@ -532,7 +532,7 @@ ckWording:"صياغة الكلام",ckWeakN:"بداية ضعيفة",ckFpN:"ضم�
 atsSee:"اللي الـ ATS بيشوفه",atsJd:"وصف الوظيفة",atsJdPh:"الصق إعلان الوظيفة هنا عشان تفحص الكلمات...",
 atsJdHint:"الصق إعلان وظيفة واضغط تحليل عشان تشوف الكلمات الناقصة في سيرتك.",
 atsAnalyze:"تحليل",atsJdSample:"إعلان تجريبي",atsClear:"مسح",kwMatch:"من كلمات الوظيفة موجودة في سيرتك",
-kwCopy:"انسخ الكلمات الناقصة",kwCopied:"اتنسخت",kwTip:"ضيف بس اللي صح فعلاً عليك، في المهارات أو في نقطة.",
+kwCopy:"انسخ الكلمات الناقصة",kwCopied:"اتنسخت",kwCopyFail:"مش قادر أنسخ، اختار الكلمات وانسخها بإيدك",kwTip:"ضيف بس اللي صح فعلاً عليك، في المهارات أو في نقطة.",
 atsWords:"صياغة أقوى",atsWordsOk:"كل النقاط بتبدأ بفعل وشكلها محددة.",atsApply:"طبّق",
 atsFixAll:"طبّق كل التصحيحات الآمنة",atsFixed:"اتصلحت نقاط:",fixFirst:"ابدأ بـ:",
 tg_weak:"بداية ضعيفة",tg_num:"ضيف رقم",tg_fp:"ضمير متكلم",tg_long:"طويلة",tg_short:"قصيرة"});
@@ -865,9 +865,10 @@ $("atsKw").addEventListener("click",function(e){
  if(e.target.id!=="kwCopy")return;
  const K=kwList(JD),set=cvSets(cvText(D)),cn=set.cn,cs=set.cs;
  const miss=K.filter(k=>!kwHit(k,cs,cn)).map(k=>k.t).join(", ");
- const done=()=>note(L("kwCopied"));
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(miss).then(done,done);
- else{const ta=document.createElement("textarea");ta.value=miss;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(x){}ta.remove();done()}
+ const okCopy=()=>note(L("kwCopied")),badCopy=()=>note(L("kwCopyFail"));
+ const legacy=()=>{const ta=document.createElement("textarea");ta.value=miss;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){ok=false}ta.remove();ok?okCopy():badCopy()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(miss).then(okCopy,legacy);
+ else legacy();
 });
 
 /* ======================= start ======================= */
