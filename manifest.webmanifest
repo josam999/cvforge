@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "CVForge - free ATS CV builder",
+  "name": "CVForge — صانع سيرة ذاتية مجاني متوافق مع ATS",
   "short_name": "CVForge",
   "description": "Build an ATS-friendly CV in the browser, then download it as Word or PDF. Nothing is uploaded.",
   "lang": "ar",
