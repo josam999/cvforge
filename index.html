@@ -524,7 +524,7 @@ function renderGal(){
  /* the thumbnail holds a whole CV document, headings and all: 24 of them on
     the page would bury the real one, so the copy inside the box is decoration
     for the eye only and the thumb itself is the control */
- $("gal").innerHTML=TPL.map((t,i)=>'<div class="th'+(i===S.t?" on":"")+'" data-t="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===S.t)+'" aria-label="'+(i+1)+". "+esc(t.n)+'"><div class="box" aria-hidden="true"><div class="cvs">'+cvHTML(D,t)+'</div></div>'+(i+1)+". "+esc(t.n)+"</div>").join("");
+ $("gal").innerHTML=TPL.map((t,i)=>'<div class="th'+(i===S.t?" on":"")+'" data-t="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===S.t)+'" aria-label="'+(i+1)+". "+esc(t.n)+'"><div class="box" aria-hidden="true"><div class="cvs">'+cvHTML(D,t)+'</div></div>'+'<bdi dir="ltr">'+(i+1)+". "+esc(t.n)+"</bdi></div>").join("");
  $("gal").querySelectorAll(".cvs").forEach(c=>{c.style.padding="15mm";c.style.minHeight="297mm"})}
 function pickTpl(th){S.t=+th.dataset.t;renderAll();const again=$("gal").querySelector('.th[data-t="'+S.t+'"]');if(again)again.focus()}
 $("gal").addEventListener("click",e=>{const t=e.target.closest(".th");if(!t)return;pickTpl(t)});
