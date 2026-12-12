@@ -80,6 +80,7 @@ body.uirtl .scale{transform-origin:100% 0}
 .paper{width:210mm;background:#fff;padding:15mm;box-shadow:0 2px 14px rgba(15,23,42,.18);min-height:297mm;color:#111}
 .pages{font-size:12px;color:var(--mut);margin:4px 0}
 .note{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:10px;z-index:50;display:none;max-width:92vw}
+.note .notebtn{margin-inline-start:8px;background:#6d28d9;color:#fff;border:0;border-radius:8px;padding:3px 10px;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:940px){
  .wrap{grid-template-columns:1fr;padding:8px}
  .tabs{display:flex;gap:6px;padding:8px 8px 0}.tabs button{flex:1;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px}
@@ -235,7 +236,8 @@ en:{sampleEn:"Sample (EN)",sampleAr:"Sample (AR)",save:"Save data",load:"Load da
  skillsH:"One line each, e.g. Languages: Python, SQL",jobTitle:"Job title",company:"Company",start:"Start",end:"End",bullets:"Achievements (one per line)",
  degree:"Degree",school:"School",details:"Details (one per line)",pname:"Project name",plink:"Link",pbul:"What it does (one per line)",
  addJob:"+ Add job",addEdu:"+ Add education",addProj:"+ Add project",oneLine:"One per line",xtitle:"Section title",xlines:"Lines (one per line)",
- remove:"Remove",need:"Please enter your name first.",pdfHint:"In the print window choose \"Save as PDF\" as the destination.",pages:"pages",page:"page"},
+ remove:"Remove",need:"Please enter your name first.",pdfHint:"In the print window choose \"Save as PDF\" as the destination.",pages:"pages",page:"page",
+ sampleConfirm:"This replaces the CV you are working on with the sample. Continue?",sampleLoaded:"Sample loaded.",sampleUndone:"Your CV is back.",undo:"Undo"},
 ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"حفظ البيانات",load:"تحميل بيانات",word:"تحميل Word",pdf:"تحميل PDF",edit:"تعديل",preview:"معاينة",
  privacy:"بياناتك بتفضل في المتصفح بس ومفيش حاجة بتترفع. كل القوالب عمود واحد ونص عادي عشان أنظمة ATS تقراها صح.",
  templates:"القوالب",color:"اللون",cvlang:"لغة السيرة",size:"حجم الخط",
@@ -244,7 +246,8 @@ ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"ح
  skillsH:"كل سطر لوحده، مثال: اللغات: Python, SQL",jobTitle:"المسمى الوظيفي",company:"الشركة",start:"البداية",end:"النهاية",bullets:"الإنجازات (كل واحد في سطر)",
  degree:"الدرجة العلمية",school:"الجامعة / المدرسة",details:"تفاصيل (كل سطر لوحده)",pname:"اسم المشروع",plink:"الرابط",pbul:"بيعمل إيه (كل سطر لوحده)",
  addJob:"+ إضافة وظيفة",addEdu:"+ إضافة تعليم",addProj:"+ إضافة مشروع",oneLine:"كل واحد في سطر",xtitle:"عنوان القسم",xlines:"السطور (كل واحد في سطر)",
- remove:"حذف",need:"اكتب اسمك الأول.",pdfHint:"في نافذة الطباعة اختار \"Save as PDF\" كوجهة.",pages:"صفحات",page:"صفحة"}};
+ remove:"حذف",need:"اكتب اسمك الأول.",pdfHint:"في نافذة الطباعة اختار \"Save as PDF\" كوجهة.",pages:"صفحات",page:"صفحة",
+ sampleConfirm:"ده هيستبدل السيرة اللي شغال عليها بالمثال. نكمل؟",sampleLoaded:"المثال اتحمّل.",sampleUndone:"سيرتك رجعت زي ما كانت.",undo:"رجّع"}};
 const HEAD={en:{summary:"Professional Summary",skills:"Skills",experience:"Work Experience",education:"Education",projects:"Projects",certs:"Certifications",langs:"Languages"},
  ar:{summary:"نبذة مهنية",skills:"المهارات",experience:"الخبرات العملية",education:"التعليم",projects:"المشاريع",certs:"الشهادات",langs:"اللغات"}};
 /* storage can be blocked (Safari private mode, third-party data off). One throw
@@ -442,7 +445,25 @@ function dlDocx(){if(!clean(D.name))return note(L("need"));const b=makeDocx(D,TP
 function dlPdf(){if(!clean(D.name))return note(L("need"));note(L("pdfHint"));const t=document.title;document.title=fname()+"_CV";setTimeout(()=>{window.print();document.title=t},300)}
 function saveJ(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({data:D,state:S,jd:JD},null,1)],{type:"application/json"}));a.download="cvforge-data.json";a.click()}
 $("f").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());D=Object.assign(EMPTY(),j.data||j);if(j.state)S=Object.assign(S,j.state);if(j.jd!==undefined){JD=j.jd||"";$("jd").value=JD}buildForm();sync();renderAll()}catch(x){note("Invalid file")}};
-function loadSample(l){D=JSON.parse(JSON.stringify(SAMPLES[l]));S.cv=l;$("cvlang").value=l;buildForm();renderAll()}
+/* the sample button used to wipe the CV under the cursor with no warning and
+   no way back; ask first, keep the old one, and offer one press to restore it */
+var undoSnap=null;
+function loadSample(l){
+ if(!confirm(L("sampleConfirm")))return;
+ undoSnap={D:JSON.parse(JSON.stringify(D)),S:JSON.parse(JSON.stringify(S))};
+ D=JSON.parse(JSON.stringify(SAMPLES[l]));S.cv=l;$("cvlang").value=l;buildForm();sync();renderAll();
+ noteUndo(L("sampleLoaded"));
+}
+function undoLoad(){
+ if(!undoSnap)return;
+ D=undoSnap.D;S=undoSnap.S;undoSnap=null;
+ $("cvlang").value=S.cv;buildForm();sync();renderAll();note(L("sampleUndone"));
+}
+function noteUndo(m){
+ const n=$("note");n.textContent=m+" ";n.style.display="block";
+ const b=document.createElement("button");b.type="button";b.className="notebtn";b.textContent=L("undo");b.onclick=undoLoad;n.appendChild(b);
+ clearTimeout(note.t);note.t=setTimeout(()=>{n.style.display="none";n.innerHTML=""},9000);
+}
 function view(v){document.body.dataset.view=v;$("tEdit").className=v==="edit"?"on":"";$("tPrev").className=v==="prev"?"on":"";fit()}
 function toggleUI(){uiLang=uiLang==="ar"?"en":"ar";lsSet("cvf_ui",uiLang);applyUI();buildForm()}
 function applyUI(){document.body.classList.toggle("uirtl",uiLang==="ar");document.documentElement.lang=uiLang;document.documentElement.dir=uiLang==="ar"?"rtl":"ltr";
