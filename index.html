@@ -543,7 +543,8 @@ let tm,gm;
 function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},120);clearTimeout(gm);gm=setTimeout(renderGal,700)}
 /* The save waits 120 ms after the last keystroke; closing the tab inside that
    window threw the edit away. Write it when the page goes away. */
-function flushSave(){clearTimeout(tm);clearTimeout(gm);try{renderPaper()}catch(e){}save()}
+let skipFlush=false;
+function flushSave(){clearTimeout(tm);clearTimeout(gm);if(skipFlush)return;try{renderPaper()}catch(e){}save()}
 window.addEventListener("pagehide",flushSave);
 setTimeout(function(){if(unreadable)notice(L("unreadable"))},300);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave()});
@@ -570,7 +571,10 @@ function save(){
 window.addEventListener("storage",function(e){
   if(e.key!=="cvf_data"||!e.newValue)return;
   if(e.newValue===JSON.stringify(D))return;
-  notice(L("otherTab"),function(){location.reload()},L("otherTabBtn"));
+  /* Reload means "take the other tab's copy". The pagehide flush would write this tab's older
+     copy back first and destroy exactly the change the person was told about, so the flush is
+     suppressed for this one reload. */
+  notice(L("otherTab"),function(){skipFlush=true;location.reload()},L("otherTabBtn"));
 });
 function renderPaper(){$("paper").innerHTML=cvHTML(D,TPL[S.t]);fit();runAts()}
 function fit(){const box=$("pvbox"),sc=$("scale"),p=$("paper");if(!p.offsetWidth)return;
