@@ -338,8 +338,14 @@ projects:[{name:"نشرة السوق المحلي",link:"example.com/market-news
 certs:"شهادة تسويق المحتوى، أكاديمية المثال، 2023\nشهادة Google Analytics، 2022",langs:"العربية (اللغة الأم)\nالإنجليزية (بطلاقة)",extra:{title:"",lines:""}}};
 const EMPTY=()=>({name:"",title:"",email:"",phone:"",location:"",links:"",summary:"",skills:"",experience:[],education:[],projects:[],certs:"",langs:"",extra:{title:"",lines:""}});
 let D,S={t:0,ac:null,cv:"en",fs:0};
-try{D=JSON.parse(lsGet("cvf_data"));S=Object.assign(S,JSON.parse(lsGet("cvf_state")||"{}"))}catch(e){}
-if(!D||typeof D!=="object")D=JSON.parse(JSON.stringify(SAMPLES[uiLang]));
+let unreadable=null;
+try{D=JSON.parse(lsGet("cvf_data"));S=Object.assign(S,JSON.parse(lsGet("cvf_state")||"{}"))}catch(e){unreadable=lsGet("cvf_data")}
+if(!D||typeof D!=="object"){if(!unreadable&&lsGet("cvf_data"))unreadable=lsGet("cvf_data");D=JSON.parse(JSON.stringify(SAMPLES[uiLang]))}
+/* A stored template index that no longer exists (templates get removed) used to
+   break the preview outright. Fall back to the first template instead. */
+if(!(Number.isInteger(S.t)&&S.t>=0&&S.t<TPL.length))S.t=0;
+/* If the saved CV could not be read, keep the raw text so it is not lost and say so. */
+if(unreadable){try{lsSet("cvf_data_unreadable",unreadable)}catch(e){}}
 
 /* ======================= helpers ======================= */
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -530,6 +536,7 @@ function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},12
    window threw the edit away. Write it when the page goes away. */
 function flushSave(){clearTimeout(tm);clearTimeout(gm);try{renderPaper()}catch(e){}save()}
 window.addEventListener("pagehide",flushSave);
+setTimeout(function(){if(unreadable)notice(L("unreadable"))},300);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave()});
 let saveWarned=false;
 function save(){
@@ -571,7 +578,7 @@ function renderAll(){renderPaper();renderGal();save()}
 window.addEventListener("resize",fit);
 
 /* ======================= i18n: ATS additions ======================= */
-Object.assign(UI.en,{saveFailed:"Could not save your CV on this device: storage is full or blocked.",otherTab:"This CV was changed in another tab.",otherTabBtn:"Reload",atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
+Object.assign(UI.en,{unreadable:"Your saved CV could not be read, so this is the sample. The old text is kept in this browser as cvf_data_unreadable.",saveFailed:"Could not save your CV on this device: storage is full or blocked.",otherTab:"This CV was changed in another tab.",otherTabBtn:"Reload",atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
 ckContact:"Contact details",ckContactOk:"Name, email, phone and city are all there.",ckMiss:"Missing",
 ckSections:"Standard sections",ckSectionsOk:"Summary, skills, experience and education use standard headings.",
 ckBullets:"Achievement bullets",ckHaveNum:"bullets have a number",ckAvgLen:"average words per bullet",
@@ -587,7 +594,7 @@ kwCopy:"Copy missing keywords",kwCopied:"Copied",kwCopyFail:"Couldn't copy. Sele
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
 tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
-Object.assign(UI.ar,{saveFailed:"مش قادر يحفظ الـ CV على الجهاز ده: المساحة مليانة أو التخزين مقفول.",otherTab:"الـ CV اتغيّر في تاب تاني.",otherTabBtn:"حدّث",atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
+Object.assign(UI.ar,{unreadable:"مقدرتش أقرا السيرة المحفوظة، فاللي على الشاشة دلوقتي نموذج. النص القديم محفوظ في المتصفح باسم cvf_data_unreadable.",saveFailed:"مش قادر يحفظ الـ CV على الجهاز ده: المساحة مليانة أو التخزين مقفول.",otherTab:"الـ CV اتغيّر في تاب تاني.",otherTabBtn:"حدّث",atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
 ckContact:"بيانات التواصل",ckContactOk:"الاسم والإيميل والتليفون والمدينة كلهم موجودين.",ckMiss:"ناقص",
 ckSections:"الأقسام القياسية",ckSectionsOk:"النبذة والمهارات والخبرات والتعليم بعناوين قياسية.",
 ckBullets:"نقاط الإنجازات",ckHaveNum:"نقطة فيها رقم",ckAvgLen:"متوسط الكلمات في النقطة",
