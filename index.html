@@ -538,11 +538,22 @@ function flushSave(){clearTimeout(tm);clearTimeout(gm);try{renderPaper()}catch(e
 window.addEventListener("pagehide",flushSave);
 setTimeout(function(){if(unreadable)notice(L("unreadable"))},300);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave()});
+/* A save failure and a cross-tab notice are both fixed lines, and one element holds one
+   message: the save failure was being replaced by "this CV was changed in another tab",
+   which is the wrong way round, and saveWarned then kept it quiet for the rest of the
+   session. The save failure gets its own line at the top so both can be read at once. */
+function saveBar(msg){
+  let n=document.getElementById("saveWarn");
+  if(!n){n=document.createElement("div");n.id="saveWarn";
+    n.style.cssText="position:fixed;inset-inline:12px;top:calc(8px + env(safe-area-inset-top));z-index:99;background:#7f1d1d;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35)";
+    document.body.appendChild(n)}
+  n.textContent=msg;
+}
 let saveWarned=false;
 function save(){
   const ok=lsSet("cvf_data",JSON.stringify(D));
   lsSet("cvf_state",JSON.stringify(S));lsSet("cvf_jd",JD);
-  if(!ok&&!saveWarned){saveWarned=true;notice(L("saveFailed"))}
+  if(!ok&&!saveWarned){saveWarned=true;saveBar(L("saveFailed"))}
 }
 /* Two tabs on the same CV: each keeps its own copy and writes the whole document
    back, so the last writer wins. A CV is not something to merge field by field, so
