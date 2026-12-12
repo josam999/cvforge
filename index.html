@@ -526,6 +526,11 @@ $("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.mv){const[k,i,dl]=b.dataset.mv.split(":"),a=D[k],j=+i+ +dl;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];buildForm();renderAll()}}});
 let tm,gm;
 function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},120);clearTimeout(gm);gm=setTimeout(renderGal,700)}
+/* The save waits 120 ms after the last keystroke; closing the tab inside that
+   window threw the edit away. Write it when the page goes away. */
+function flushSave(){clearTimeout(tm);clearTimeout(gm);try{renderPaper()}catch(e){}save()}
+window.addEventListener("pagehide",flushSave);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushSave()});
 let saveWarned=false;
 function save(){
   const ok=lsSet("cvf_data",JSON.stringify(D));
