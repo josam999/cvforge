@@ -228,7 +228,7 @@ body.only .wrap{display:block;padding:0;max-width:none}body.only .panel.pv{borde
 "use strict";
 /* ======================= i18n ======================= */
 const UI={
-en:{sampleEn:"Sample (EN)",sampleAr:"Sample (AR)",save:"Save data",load:"Load data",word:"Download Word",pdf:"Download PDF",edit:"Edit",preview:"Preview",
+en:{sampleEn:"Sample (EN)",sampleAr:"Sample (AR)",save:"Save data",load:"Load data",word:"Download Word",pdf:"Print / Save as PDF",edit:"Edit",preview:"Preview",
  privacy:"Your data stays in this browser. Nothing is uploaded. All templates are single-column plain text, so applicant tracking systems read them correctly.",
  templates:"Templates",color:"Color",cvlang:"CV language",size:"Text size",
  personal:"Personal details",summary:"Summary",skills:"Skills",experience:"Work experience",education:"Education",projects:"Projects",certs:"Certifications",langs:"Languages",extra:"Extra section",
@@ -236,9 +236,9 @@ en:{sampleEn:"Sample (EN)",sampleAr:"Sample (AR)",save:"Save data",load:"Load da
  skillsH:"One line each, e.g. Languages: Python, SQL",jobTitle:"Job title",company:"Company",start:"Start",end:"End",bullets:"Achievements (one per line)",
  degree:"Degree",school:"School",details:"Details (one per line)",pname:"Project name",plink:"Link",pbul:"What it does (one per line)",
  addJob:"+ Add job",addEdu:"+ Add education",addProj:"+ Add project",oneLine:"One per line",xtitle:"Section title",xlines:"Lines (one per line)",
- remove:"Remove",need:"Please enter your name first.",pdfHint:"In the print window choose \"Save as PDF\" as the destination.",pages:"pages",page:"page",
+ remove:"Remove",need:"Please enter your name first.",pdfHint:"The print window opens: choose \"Save as PDF\" as the destination to get the file.",pages:"pages",page:"page",
  sampleConfirm:"This replaces the CV you are working on with the sample. Continue?",sampleLoaded:"Sample loaded.",sampleUndone:"Your CV is back.",undo:"Undo"},
-ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"حفظ البيانات",load:"تحميل بيانات",word:"تحميل Word",pdf:"تحميل PDF",edit:"تعديل",preview:"معاينة",
+ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"حفظ البيانات",load:"تحميل بيانات",word:"تحميل Word",pdf:"طباعة / حفظ PDF",edit:"تعديل",preview:"معاينة",
  privacy:"بياناتك بتفضل في المتصفح بس ومفيش حاجة بتترفع. كل القوالب عمود واحد ونص عادي عشان أنظمة ATS تقراها صح.",
  templates:"القوالب",color:"اللون",cvlang:"لغة السيرة",size:"حجم الخط",
  personal:"البيانات الشخصية",summary:"نبذة",skills:"المهارات",experience:"الخبرات",education:"التعليم",projects:"المشاريع",certs:"الشهادات",langs:"اللغات",extra:"قسم إضافي",
@@ -246,7 +246,7 @@ ar:{sampleEn:"مثال (إنجليزي)",sampleAr:"مثال (عربي)",save:"ح
  skillsH:"كل سطر لوحده، مثال: اللغات: Python, SQL",jobTitle:"المسمى الوظيفي",company:"الشركة",start:"البداية",end:"النهاية",bullets:"الإنجازات (كل واحد في سطر)",
  degree:"الدرجة العلمية",school:"الجامعة / المدرسة",details:"تفاصيل (كل سطر لوحده)",pname:"اسم المشروع",plink:"الرابط",pbul:"بيعمل إيه (كل سطر لوحده)",
  addJob:"+ إضافة وظيفة",addEdu:"+ إضافة تعليم",addProj:"+ إضافة مشروع",oneLine:"كل واحد في سطر",xtitle:"عنوان القسم",xlines:"السطور (كل واحد في سطر)",
- remove:"حذف",need:"اكتب اسمك الأول.",pdfHint:"في نافذة الطباعة اختار \"Save as PDF\" كوجهة.",pages:"صفحات",page:"صفحة",
+ remove:"حذف",need:"اكتب اسمك الأول.",pdfHint:"هتفتح نافذة الطباعة: اختار \"Save as PDF\" كوجهة وهتطلعلك الملف.",pages:"صفحات",page:"صفحة",
  sampleConfirm:"ده هيستبدل السيرة اللي شغال عليها بالمثال. نكمل؟",sampleLoaded:"المثال اتحمّل.",sampleUndone:"سيرتك رجعت زي ما كانت.",undo:"رجّع"}};
 const HEAD={en:{summary:"Professional Summary",skills:"Skills",experience:"Work Experience",education:"Education",projects:"Projects",certs:"Certifications",langs:"Languages"},
  ar:{summary:"نبذة مهنية",skills:"المهارات",experience:"الخبرات العملية",education:"التعليم",projects:"المشاريع",certs:"الشهادات",langs:"اللغات"}};
