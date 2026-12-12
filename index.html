@@ -199,6 +199,7 @@ body.only .wrap{display:block;padding:0;max-width:none}body.only .panel.pv{borde
 <div class="top">
  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="38" height="38" style="vertical-align:-12px;margin-inline-end:10px"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><rect x="2" y="2" width="124" height="124" rx="28" fill="url(#g)" stroke="#a78bfa" stroke-width="4"/><rect x="36" y="20" width="56" height="74" rx="6" fill="#ffffff"/><rect x="44" y="30" width="26" height="6" rx="3" fill="#0b1026"/><rect x="44" y="44" width="40" height="4" rx="2" fill="#a78bfa"/><rect x="44" y="54" width="40" height="4" rx="2" fill="#a78bfa"/><rect x="44" y="64" width="40" height="4" rx="2" fill="#a78bfa"/><rect x="44" y="74" width="28" height="4" rx="2" fill="#a78bfa"/><rect x="30" y="104" width="68" height="8" rx="4" fill="#f97316"/></svg>CV<span>Forge</span></div>
  <a class="btn" href="about.html">عن CVForge</a>
+ <button onclick="clearDevice()" data-i="clearDevice"></button>
  <button onclick="loadSample('en')" data-i="sampleEn"></button>
  <button onclick="loadSample('ar')" data-i="sampleAr"></button>
  <button onclick="saveJ()" data-i="save"></button>
@@ -269,6 +270,14 @@ const HEAD={en:{summary:"Professional Summary",skills:"Skills",experience:"Work 
    here used to kill the whole script and leave a blank page, so every read and
    write goes through these two helpers. */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+/* the CV, its template state and the pasted job ad all sit in this browser so the page
+   works offline; on a shared machine they stay readable by whoever opens it next, so
+   there is one action that takes all three away */
+function clearDevice(){
+  if(!confirm(L("clearDeviceAsk")))return;
+  try{localStorage.removeItem("cvf_data");localStorage.removeItem("cvf_state");localStorage.removeItem("cvf_jd");localStorage.removeItem("cvf_data_unreadable");}catch(e){}
+  location.reload();
+}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 /* a fixed line at the bottom: save failures and edits made in another tab both
    need to reach the user, and this page had no way to say anything */
@@ -601,6 +610,7 @@ ckWording:"Wording",ckWeakN:"weak openers",ckFpN:"first person",
 atsSee:"What the ATS sees",atsJd:"Job description",atsJdPh:"Paste the job ad here to check your keywords...",
 atsJdHint:"Paste a job ad and press Analyze to see which keywords your CV is missing.",
 atsAnalyze:"Analyze",atsJdSample:"Sample job ad",atsClear:"Clear",kwMatch:"of the job keywords are in your CV",
+clearDevice:"Clear this device",clearDeviceAsk:"This removes the CV saved in this browser, so nobody who opens this computer next finds it. The file you already downloaded is not affected. Continue?",clearedDevice:"Cleared this device",
 kwCopy:"Copy missing keywords",kwCopied:"Copied",kwCopyFail:"Couldn't copy. Select the keywords and copy them yourself.",kwTip:"Add only the ones that are true for you, in your skills or in a bullet.",
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
@@ -617,6 +627,7 @@ ckWording:"صياغة الكلام",ckWeakN:"بداية ضعيفة",ckFpN:"ضم�
 atsSee:"اللي الـ ATS بيشوفه",atsJd:"وصف الوظيفة",atsJdPh:"الصق إعلان الوظيفة هنا عشان تفحص الكلمات...",
 atsJdHint:"الصق إعلان وظيفة واضغط تحليل عشان تشوف الكلمات الناقصة في سيرتك.",
 atsAnalyze:"تحليل",atsJdSample:"إعلان تجريبي",atsClear:"مسح",kwMatch:"من كلمات الوظيفة موجودة في سيرتك",
+clearDevice:"امسح بيانات الجهاز",clearDeviceAsk:"هيتشال من المتصفح ده ملف السيرة المحفوظ، فمش هيلاقيه اللي يفتح الجهاز بعدك. الملف اللي نزّلته مش هيتأثر. نكمل؟",clearedDevice:"اتمسحت بيانات الجهاز",
 kwCopy:"انسخ الكلمات الناقصة",kwCopied:"اتنسخت",kwCopyFail:"مش قادر أنسخ، اختار الكلمات وانسخها بإيدك",kwTip:"ضيف بس اللي صح فعلاً عليك، في المهارات أو في نقطة.",
 atsWords:"صياغة أقوى",atsWordsOk:"كل النقاط بتبدأ بفعل وشكلها محددة.",atsApply:"طبّق",
 atsFixAll:"طبّق كل التصحيحات الآمنة",atsFixed:"اتصلحت نقاط:",fixFirst:"ابدأ بـ:",
