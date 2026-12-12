@@ -275,6 +275,9 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
    there is one action that takes all three away */
 function clearDevice(){
   if(!confirm(L("clearDeviceAsk")))return;
+  /* the reload below fires pagehide, whose flush would write the CV straight back and undo the
+     clear before the page even came back */
+  skipFlush=true;
   try{localStorage.removeItem("cvf_data");localStorage.removeItem("cvf_state");localStorage.removeItem("cvf_jd");localStorage.removeItem("cvf_data_unreadable");}catch(e){}
   location.reload();
 }
@@ -569,6 +572,9 @@ function save(){
    back, so the last writer wins. A CV is not something to merge field by field, so
    say that another tab has a newer copy and let the user choose. */
 window.addEventListener("storage",function(e){
+  /* cleared on another device or tab: this tab's copy is gone on purpose, so it must not write
+     it back when the page goes away */
+  if(e.key==="cvf_data"&&e.newValue===null){skipFlush=true;notice(L("otherTabCleared"),function(){location.reload()},L("otherTabBtn"));return}
   if(e.key!=="cvf_data"||!e.newValue)return;
   if(e.newValue===JSON.stringify(D))return;
   /* Reload means "take the other tab's copy". The pagehide flush would write this tab's older
@@ -602,7 +608,7 @@ function renderAll(){renderPaper();renderGal();save()}
 window.addEventListener("resize",fit);
 
 /* ======================= i18n: ATS additions ======================= */
-Object.assign(UI.en,{unreadable:"Your saved CV could not be read, so this is the sample. The old text is kept in this browser as cvf_data_unreadable.",saveFailed:"Could not save your CV on this device: storage is full or blocked.",otherTab:"This CV was changed in another tab. Reloading replaces what you typed here.",otherTabBtn:"Reload and replace",atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
+Object.assign(UI.en,{unreadable:"Your saved CV could not be read, so this is the sample. The old text is kept in this browser as cvf_data_unreadable.",saveFailed:"Could not save your CV on this device: storage is full or blocked.",otherTab:"This CV was changed in another tab. Reloading replaces what you typed here.",otherTabBtn:"Reload and replace",otherTabCleared:"This CV was cleared in another tab. Reloading brings back the sample.",atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
 ckContact:"Contact details",ckContactOk:"Name, email, phone and city are all there.",ckMiss:"Missing",
 ckSections:"Standard sections",ckSectionsOk:"Summary, skills, experience and education use standard headings.",
 ckBullets:"Achievement bullets",ckHaveNum:"bullets have a number",ckAvgLen:"average words per bullet",
@@ -619,7 +625,7 @@ kwCopy:"Copy missing keywords",kwCopied:"Copied",kwCopyFail:"Couldn't copy. Sele
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
 tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
-Object.assign(UI.ar,{unreadable:"مقدرتش أقرا السيرة المحفوظة، فاللي على الشاشة دلوقتي نموذج. النص القديم محفوظ في المتصفح باسم cvf_data_unreadable.",saveFailed:"مش قادر يحفظ الـ CV على الجهاز ده: المساحة مليانة أو التخزين مقفول.",otherTab:"الـ CV اتغيّر في تاب تاني. لو حدّثت، اللي كتبته هنا هيتشال.",otherTabBtn:"حدّث واستبدل",atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
+Object.assign(UI.ar,{unreadable:"مقدرتش أقرا السيرة المحفوظة، فاللي على الشاشة دلوقتي نموذج. النص القديم محفوظ في المتصفح باسم cvf_data_unreadable.",saveFailed:"مش قادر يحفظ الـ CV على الجهاز ده: المساحة مليانة أو التخزين مقفول.",otherTab:"الـ CV اتغيّر في تاب تاني. لو حدّثت، اللي كتبته هنا هيتشال.",otherTabBtn:"حدّث واستبدل",otherTabCleared:"الـ CV اتمسح من تاب تاني. لو حدّثت، هيرجع النموذج.",atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
 ckContact:"بيانات التواصل",ckContactOk:"الاسم والإيميل والتليفون والمدينة كلهم موجودين.",ckMiss:"ناقص",
 ckSections:"الأقسام القياسية",ckSectionsOk:"النبذة والمهارات والخبرات والتعليم بعناوين قياسية.",
 ckBullets:"نقاط الإنجازات",ckHaveNum:"نقطة فيها رقم",ckAvgLen:"متوسط الكلمات في النقطة",
