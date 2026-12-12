@@ -269,7 +269,20 @@ const HEAD={en:{summary:"Professional Summary",skills:"Skills",experience:"Work 
    here used to kill the whole script and leave a blank page, so every read and
    write goes through these two helpers. */
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+/* a fixed line at the bottom: save failures and edits made in another tab both
+   need to reach the user, and this page had no way to say anything */
+function notice(msg,action,label){
+  let n=document.getElementById("notice");
+  if(!n){n=document.createElement("div");n.id="notice";
+    n.style.cssText="position:fixed;inset-inline:12px;bottom:12px;z-index:99;background:#7f1d1d;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 6px 20px rgba(0,0,0,.35)";
+    document.body.appendChild(n)}
+  n.textContent=msg;
+  if(action){const b=document.createElement("button");b.type="button";b.textContent=label||"↻";
+    b.style.cssText="background:#fff;color:#7f1d1d;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer";
+    b.onclick=action;n.appendChild(b)}
+  n.hidden=false;
+}
 let uiLang=lsGet("cvf_ui")||((navigator.language||"").startsWith("ar")?"ar":"en");
 const L=k=>UI[uiLang][k]||k;
 
@@ -513,7 +526,20 @@ $("form").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
  if(b.dataset.mv){const[k,i,dl]=b.dataset.mv.split(":"),a=D[k],j=+i+ +dl;if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];buildForm();renderAll()}}});
 let tm,gm;
 function schedule(){clearTimeout(tm);tm=setTimeout(()=>{renderPaper();save()},120);clearTimeout(gm);gm=setTimeout(renderGal,700)}
-function save(){lsSet("cvf_data",JSON.stringify(D));lsSet("cvf_state",JSON.stringify(S));lsSet("cvf_jd",JD)}
+let saveWarned=false;
+function save(){
+  const ok=lsSet("cvf_data",JSON.stringify(D));
+  lsSet("cvf_state",JSON.stringify(S));lsSet("cvf_jd",JD);
+  if(!ok&&!saveWarned){saveWarned=true;notice(L("saveFailed"))}
+}
+/* Two tabs on the same CV: each keeps its own copy and writes the whole document
+   back, so the last writer wins. A CV is not something to merge field by field, so
+   say that another tab has a newer copy and let the user choose. */
+window.addEventListener("storage",function(e){
+  if(e.key!=="cvf_data"||!e.newValue)return;
+  if(e.newValue===JSON.stringify(D))return;
+  notice(L("otherTab"),function(){location.reload()},L("otherTabBtn"));
+});
 function renderPaper(){$("paper").innerHTML=cvHTML(D,TPL[S.t]);fit();runAts()}
 function fit(){const box=$("pvbox"),sc=$("scale"),p=$("paper");if(!p.offsetWidth)return;
  sc.style.transform="";sc.style.height="";if(document.body.classList.contains("only"))return;
@@ -540,7 +566,7 @@ function renderAll(){renderPaper();renderGal();save()}
 window.addEventListener("resize",fit);
 
 /* ======================= i18n: ATS additions ======================= */
-Object.assign(UI.en,{atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
+Object.assign(UI.en,{saveFailed:"Could not save your CV on this device: storage is full or blocked.",otherTab:"This CV was changed in another tab.",otherTabBtn:"Reload",atsTitle:"ATS check",atsShow:"Details",atsHide:"Hide",g1:"ATS ready",g2:"Good",g3:"Needs work",g4:"Weak",g0:"Empty",atsEmpty:"Nothing written yet: fill in your name, a summary and one job and the score starts counting.",
 ckContact:"Contact details",ckContactOk:"Name, email, phone and city are all there.",ckMiss:"Missing",
 ckSections:"Standard sections",ckSectionsOk:"Summary, skills, experience and education use standard headings.",
 ckBullets:"Achievement bullets",ckHaveNum:"bullets have a number",ckAvgLen:"average words per bullet",
@@ -556,7 +582,7 @@ kwCopy:"Copy missing keywords",kwCopied:"Copied",kwCopyFail:"Couldn't copy. Sele
 atsWords:"Stronger wording",atsWordsOk:"Every bullet starts with a verb and looks specific.",atsApply:"Apply",
 atsFixAll:"Fix all safe fixes",atsFixed:"Bullets fixed:",fixFirst:"Fix first:",
 tg_weak:"weak opener",tg_num:"add a number",tg_fp:"first person",tg_long:"too long",tg_short:"too short"});
-Object.assign(UI.ar,{atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
+Object.assign(UI.ar,{saveFailed:"مش قادر يحفظ الـ CV على الجهاز ده: المساحة مليانة أو التخزين مقفول.",otherTab:"الـ CV اتغيّر في تاب تاني.",otherTabBtn:"حدّث",atsTitle:"فحص ATS",atsShow:"التفاصيل",atsHide:"إخفاء",g1:"جاهزة للـ ATS",g2:"كويسة",g3:"محتاجة شغل",g4:"ضعيفة",g0:"فاضية",atsEmpty:"لسه مفيش حاجة مكتوبة: اكتب اسمك ونبذة ووظيفة واحدة والنتيجة تبدأ تتحسب.",
 ckContact:"بيانات التواصل",ckContactOk:"الاسم والإيميل والتليفون والمدينة كلهم موجودين.",ckMiss:"ناقص",
 ckSections:"الأقسام القياسية",ckSectionsOk:"النبذة والمهارات والخبرات والتعليم بعناوين قياسية.",
 ckBullets:"نقاط الإنجازات",ckHaveNum:"نقطة فيها رقم",ckAvgLen:"متوسط الكلمات في النقطة",
