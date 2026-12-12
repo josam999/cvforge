@@ -105,7 +105,7 @@ body.uirtl .scale{transform-origin:100% 0}
 /* ---------- CV styles (shared by preview, thumbnails and print) ---------- */
 .cv{font-family:var(--font);font-size:var(--fs);line-height:1.32;color:#111;text-align:start}
 .cv{direction:ltr}.cv.rtl{direction:rtl}
-.cv h1{font-size:var(--ns);margin:0;color:var(--nc);text-align:var(--na);text-transform:var(--ncase);font-weight:var(--nw);letter-spacing:var(--nls);line-height:1.15}
+.cv .cvname{font-size:var(--ns);margin:0;color:var(--nc);text-align:var(--na);text-transform:var(--ncase);font-weight:var(--nw);letter-spacing:var(--nls);line-height:1.15}
 .cv .tag{text-align:var(--na);color:var(--tc);font-size:1.15em;margin-top:2px}
 .cv .contact{text-align:var(--na);font-size:.93em;margin-top:3px;overflow-wrap:anywhere}
 .cv .hdr{margin-bottom:2px}
@@ -384,7 +384,7 @@ function cvHTML(d,t){
  const M=model(d);let i=0,open=false;
  const closeUl=()=>{if(open){h+="</ul>";open=false}};
  h+='<div class="hdr">';
- while(i<M.length&&["name","tag","contact"].includes(M[i].k)){const m=M[i++];h+=m.k==="name"?"<h1 dir=auto>"+esc(m.a)+"</h1>":'<div class="'+m.k+'" dir=auto>'+esc(m.a)+"</div>"}
+ while(i<M.length&&["name","tag","contact"].includes(M[i].k)){const m=M[i++];h+=m.k==="name"?"<div class=\"cvname\" dir=auto>"+esc(m.a)+"</div>":'<div class="'+m.k+'" dir=auto>'+esc(m.a)+"</div>"}
  h+="</div>";
  for(;i<M.length;i++){const m=M[i];
   if(m.k!=="li")closeUl();
