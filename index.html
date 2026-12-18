@@ -263,8 +263,8 @@ body.only .wrap{display:block;padding:0;max-width:none}body.only .panel.pv{borde
    <div id="atsbody" hidden>
     <div id="atsChecks"></div>
     <details class="atssub"><summary data-i="atsSee"></summary><pre id="atsText" dir="ltr"></pre></details>
-    <details class="atssub"><summary data-i="atsJd"></summary>
-     <textarea id="jd" rows="5" dir="auto"></textarea>
+    <details class="atssub"><summary data-i="atsJd" id="atsJdSum"></summary>
+     <textarea id="jd" rows="5" dir="auto" aria-labelledby="atsJdSum"></textarea>
      <div class="atsrow"><button class="btn pri" id="jdGo" data-i="atsAnalyze"></button><button class="mini" id="jdSample" data-i="atsJdSample"></button><button class="mini" id="jdClear" data-i="atsClear"></button></div>
      <div id="atsKw"></div>
     </details>
@@ -565,7 +565,7 @@ function buildForm(){
  let h="";const open=new Set([...document.querySelectorAll("#form details[open]")].map(x=>x.dataset.k));if(!open.size){open.add("personal");open.add("experience")}
  SEC.forEach(s=>{h+='<details data-k="'+s.k+'"'+(open.has(s.k)?" open":"")+'><summary>'+esc(L(s.k))+'</summary><div>';
   if(s.f){h+='<div class="g2">'+s.f.map(([k,l,ta])=>inp(k,k,l,ta,D[k])).join("")+"</div>"}
-  else if(s.t){if(s.h)h+='<div class="hint">'+esc(L(s.h))+"</div>";h+='<textarea rows="5" dir="auto" data-p="'+s.k+'">'+esc(D[s.k])+"</textarea>"}
+  else if(s.t){if(s.h)h+='<div class="hint">'+esc(L(s.h))+"</div>";h+='<textarea rows="5" dir="auto" aria-label="'+esc(L(s.k))+'" data-p="'+s.k+'">'+esc(D[s.k])+"</textarea>"}
   else if(s.x){h+=inp("extra.title","xtitle","xtitle",0,D.extra.title)+inp("extra.lines","xlines","xlines",1,D.extra.lines)}
   else{(D[s.k]||[]).forEach((it,i)=>{h+='<div class="item"><div class="bar"><button class="mini" data-mv="'+s.k+':'+i+':-1">&uarr;</button><button class="mini" data-mv="'+s.k+':'+i+':1">&darr;</button><button class="mini" data-rm="'+s.k+':'+i+'">'+esc(L("remove"))+'</button></div><div class="g2">'+
     s.list.map(([k,l,ta])=>inp(s.k+"."+i+"."+k,k,l,ta,it[k])).join("")+"</div></div>"});
